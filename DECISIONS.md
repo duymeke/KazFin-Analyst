@@ -561,3 +561,25 @@ check q005 by hand and describe such cases separately in `eval/results.md`.
 - `not_found` questions q024 (KEGOC employees) and q035 (Kcell subscribers) were checked: the
   statements do not disclose these numbers. q036: Kaspi appears in Kcell's notes only as a
   counterparty bank, not as a reporting company.
+
+## 2026-12-02 · Eval runs under the free rate limit (Zangar)
+
+### Problem: errors were scored as wrong answers
+`run_eval` recorded any exception on a question as an error **and scored it as wrong**. On a free
+OpenRouter model (about 50 requests a day, a full agent run needs a few calls per question) every
+question after the limit would have failed with HTTP 429 and lowered the accuracy, although the
+agent did nothing wrong. Dinmukhamed pointed this out before the first real run; his workaround
+was to split the questions into several files and merge the results by hand.
+
+### Decision: stop on 429, resume later, never score errors
+- On HTTP 429 (`RateLimitError` or any error with `status_code` 429) the run **stops** and saves
+  the answers it has. Questions without an answer are listed as pending, not scored.
+- Other errors (network, provider) are recorded per question and **not scored** either.
+- `--resume <file>` asks only the pending and failed questions and writes the merged result to
+  the same file. Saved answers are scored again against the current gold values, so fixing a
+  gold value does not need new LLM calls.
+- `--resume` refuses a file from another mode or another `LLM_MODEL`: an agent-vs-baseline
+  comparison is only fair on one model.
+- `--id` and `--company` run part of the set (e.g. to check one question after a fix).
+- A result is final only when it says `Complete` (all selected questions answered, no errors);
+  otherwise the summary says `INCOMPLETE` and the exit code is 2.

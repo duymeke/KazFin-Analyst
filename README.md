@@ -173,6 +173,20 @@ python -m scripts.eval_retrieval      # retrieval only: does search rank the rig
 per question type, and saves every answer to `eval/results/<mode>-<timestamp>.json`. The results
 and their analysis are in `eval/results.md`.
 
+**Rate limits.** A full run makes a few LLM calls per question; free OpenRouter models allow
+about 50 requests a day. When the provider answers HTTP 429, `run_eval` stops, saves what it has
+and prints the command to continue; unanswered questions are not counted as wrong. Continue the
+next day with the same model:
+
+```bash
+python -m eval.run_eval --resume eval/results/agent-<timestamp>.json
+python -m eval.run_eval --baseline --resume eval/results/baseline-<timestamp>.json
+python -m eval.run_eval --company KEGOC          # or only some questions
+python -m eval.run_eval --id q001 q005
+```
+
+A result is final only when it ends with `Complete: all N questions answered.`
+
 ## Data
 
 Public annual reports downloaded manually from [kase.kz](https://kase.kz) and the companies' investor relations pages. The PDFs are not committed to this repository; see `data/README.md` for the list of files and the OCR step.
