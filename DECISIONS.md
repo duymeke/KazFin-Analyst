@@ -640,6 +640,6 @@ questions run by the agent, 29 of 36 by the baseline, stopped by the free rate l
   issuers: a bank (Halyk), a utility (KEGOC) and a telecom company (Kcell), whose statements use
   different units (million vs thousand KZT) and layouts.
 - `not_found` questions about other issuers (Kaspi.kz) stay: they test refusal, not coverage.
-- The pipeline does not depend on the number of companies: a new report is a line in
-  `data/reports.json` and a run of `build_index`. Adding companies is listed as future work in
-  the README and REFLECTION.md, not done half-way now.
+- The pipeline itself is not tied to three companies: a new report is a line in
+  `data/reports.json` and a run of `build_index` (plus its unit in `check_questions`). Adding
+  companies goes into the future work of README and REFLECTION.md instead of being done half-way.
