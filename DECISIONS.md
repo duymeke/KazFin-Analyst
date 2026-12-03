@@ -615,3 +615,31 @@ questions (q001–q003, q005, q008, q017–q020, q025, q029, q032 and their inpu
 was checked against the page text (raw or OCR); KEGOC writes thousands with dots (43.396.389).
 The other gold figures have no retrieval case; for them `also_on` is still added by hand when a
 run shows a citation of another page that holds the figure.
+
+## 2026-12-04 · Scope: three companies, not five (Dinmukhamed)
+
+PLAN.md promised 5 companies for the full version (week 4, 30 Nov–6 Dec: "More companies").
+**Decision:** the final version stays with the three companies we have (Halyk Bank, KEGOC,
+Kcell, reports for 2022–2024) and the time goes into complete evaluation runs and their analysis.
+
+**Why.** A company is not just a PDF in `data/raw/`. For each of the three it took:
+- checking the files themselves: `kegoc_2022.pdf` turned out to be the 2024 report, and
+  `kcell_2023.pdf` is a scan that needed OCR (sections above);
+- checking the parsed statement pages: OCR of digits is verified by hand for every gold figure;
+- 12 eval questions with gold values read by hand from the PDFs, ratio inputs, keywords for text
+  questions and `not_found` cases, then `check_questions`;
+- retrieval cases (`data/retrieval_cases.json`) for the retrieval metrics.
+
+With 9 days left before code freeze (13 Dec), two more companies would mean new questions and
+gold values that nobody has checked twice, while the main result of the project, the comparison
+of the agent with the baseline on the same model, does not exist yet (as of 4 Dec: 3 of 36
+questions run by the agent, 29 of 36 by the baseline, stopped by the free rate limit).
+
+**Consequences.**
+- The eval set stays at 36 questions, 12 per company; the conclusions are about these three
+  issuers: a bank (Halyk), a utility (KEGOC) and a telecom company (Kcell), whose statements use
+  different units (million vs thousand KZT) and layouts.
+- `not_found` questions about other issuers (Kaspi.kz) stay: they test refusal, not coverage.
+- The pipeline does not depend on the number of companies: a new report is a line in
+  `data/reports.json` and a run of `build_index`. Adding companies is listed as future work in
+  the README and REFLECTION.md, not done half-way now.
