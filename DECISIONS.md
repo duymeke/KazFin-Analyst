@@ -646,8 +646,9 @@ questions run by the agent, 29 of 36 by the baseline, stopped by the free rate l
 
 ## 2026-12-04 · Baseline: figures with scale words (Dinmukhamed)
 
-**Problem.** The baseline answers from memory and often writes figures in its own unit:
-"about KZT 0.69 trillion" for a gold value of 693,436 million KZT. `numbers_in_text` took only
+**Problem.** The baseline answers from memory and is free to write a figure in its own unit,
+e.g. "about KZT 0.69 trillion" for a gold value of 693,436 million KZT (an example, not a saved
+answer; the saved baseline answers still have to be checked by hand). `numbers_in_text` took only
 0.69, so such an answer was scored wrong even when it was within 1%. The comparison with the
 agent would then partly measure the unit, not the knowledge.
 
