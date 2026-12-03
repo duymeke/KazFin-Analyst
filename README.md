@@ -165,6 +165,7 @@ difference between the two runs is what RAG + tools add.
 python -m eval.fill                   # type in gold values read from the PDFs, one field at a time
 python -m eval.check_questions        # validate the question file, show what is still TODO
 python -m eval.compute_gold           # compute gold values of ratio questions from their inputs
+python -m eval.also_on --write        # add pages that repeat a gold figure (from data/retrieval_cases.json)
 python -m eval.run_eval               # the full assistant (needs .env and the index)
 python -m eval.run_eval --baseline    # the same LLM without RAG and tools (needs .env)
 python -m eval.run_eval --fake        # fake answers: tests the pipeline offline

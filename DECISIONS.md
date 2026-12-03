@@ -598,6 +598,20 @@ citation of any of them counts. `check_questions` validates them like `source_fi
 `source_page` (same company, year X or X+1 for the question itself).
 
 Only pages where the gold value was found in the page text are added, never guessed. For q001:
-pp. 13, 151, 153 of `halyk_2023.pdf`. p. 14 (statement of changes in equity) was left out on
-purpose: it shows 693,435, the part attributable to the bank's shareholders, not the same figure.
-Other questions get `also_on` when a run shows a citation of another page that holds the figure.
+pp. 13, 151, 153 of `halyk_2023.pdf`. (p. 14 was left out by mistake, see below.)
+
+## 2026-12-04 · `also_on` filled from the retrieval test cases (Dinmukhamed)
+
+**Correction.** p. 14 of `halyk_2023.pdf` (statement of changes in equity) was left out of q001
+because its "Net income" row shows 693,435. That is only the column attributable to the bank's
+shareholders; the total column of the same row is 693,436 (+1 non-controlling interest). So
+p. 14 does hold the gold figure and is now in `also_on`.
+
+**Decision.** `data/retrieval_cases.json` already lists, for each figure, every page of the
+report where it occurs (`pages`, matched by digits). `python -m eval.also_on --write` copies those
+pages into `also_on` when the question, or a ratio input, was read from the same file and page
+and has the same value. It only adds pages, never removes them. Result: 16 places in 12
+questions (q001–q003, q005, q008, q017–q020, q025, q029, q032 and their inputs). Every added page
+was checked against the page text (raw or OCR); KEGOC writes thousands with dots (43.396.389).
+The other gold figures have no retrieval case; for them `also_on` is still added by hand when a
+run shows a citation of another page that holds the figure.
