@@ -1,6 +1,7 @@
 """Tests for eval/run_eval.py: no network, no API key (chat() is mocked)."""
 
 import json
+from dataclasses import asdict
 from types import SimpleNamespace
 
 import pytest
@@ -103,7 +104,7 @@ def test_baseline_parses_numbers_without_tools(monkeypatch):
     sent = mock_chat(monkeypatch, "In 2023 net income was 1,234.5 million KZT.")
     ans = run_eval.baseline_answer("q")
     assert ans.found is True
-    assert ans.numbers == [1234.5]  # the year is skipped
+    assert ans.numbers == [1234.5, 1234500.0]  # the year is skipped; "million" also gives thousands
     assert ans.citations == []
     assert sent[0][1] is None  # no tools
 
@@ -116,6 +117,33 @@ def test_baseline_not_found(monkeypatch, content):
 
 def test_numbers_in_text():
     assert run_eval.numbers_in_text("Up 17.31% from 520,000 in 2022") == [17.31, 520000.0]
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("about KZT 0.69 trillion", [0.69, 690000000.0, 690000.0]),
+        ("693.4 billion tenge", [693.4, 693400000.0, 693400.0]),
+        ("KZT 252.1 bn", [252.1, 252100000.0, 252100.0]),
+        ("1,500 Million KZT", [1500.0, 1500000.0]),  # already in millions: no duplicate
+        ("250,000 thousand", [250000.0, 250.0]),
+        ("12 mln and 3.5 trn", [12.0, 12000.0, 3.5, 3500000000.0, 3500000.0]),
+        ("ROE was 17.31% in 2023", [17.31]),  # no scale word, nothing added
+        ("2,000 millionaires", [2000.0]),  # a word that only starts like a scale
+    ],
+)
+def test_numbers_in_text_scale_words(text, expected):
+    assert run_eval.numbers_in_text(text) == expected
+
+
+def test_baseline_scale_word_can_match_gold(monkeypatch):
+    from eval.metrics import numeric_correct
+
+    mock_chat(monkeypatch, "Net income was about KZT 0.5 trillion.")
+    ans = run_eval.baseline_answer("q")
+    assert numeric_correct(ans, 500000)  # gold in million KZT
+    assert numeric_correct(ans, 500000000)  # gold in thousand KZT
+    assert not numeric_correct(ans, 600000)
 
 
 def test_breakdown_by_company_and_type():
@@ -237,6 +265,25 @@ def test_resume_rescores_saved_answers_with_current_gold(tmp_path, monkeypatch):
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert second.asked == ["question 3"]
     assert saved["summary"]["numeric"]["correct"] == 2  # r1 now wrong, no new LLM call
+
+
+def test_resume_baseline_reads_figures_again_from_saved_text(tmp_path, monkeypatch):
+    def first(_q):
+        return Answer(text="about KZT 0.0001 billion", numbers=[0.0001])  # saved by an older parser
+
+    run_main(tmp_path, monkeypatch, Scripted(fail_at={3}, exc=TimeoutError("x")), "--baseline")
+    path = next((tmp_path / "res").glob("baseline-*.json"))
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    for row in saved["items"]:
+        row.update(error="", answer=asdict(first(row["question"])))
+    path.write_text(json.dumps(saved), encoding="utf-8")
+
+    second = Scripted()
+    assert run_main(tmp_path, monkeypatch, second, "--baseline", "--resume", str(path)) == 0
+    assert second.asked == []  # nothing asked again
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert saved["items"][0]["answer"]["numbers"] == [0.0001, 100.0, 0.1]
+    assert saved["summary"]["numeric"]["correct"] == 3  # READY gold value is 100 in these tests
 
 
 def test_resume_refuses_another_model(tmp_path, monkeypatch, capsys):
