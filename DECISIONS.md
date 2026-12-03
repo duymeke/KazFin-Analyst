@@ -583,3 +583,21 @@ was to split the questions into several files and merge the results by hand.
 - `--id` and `--company` run part of the set (e.g. to check one question after a fix).
 - A result is final only when it says `Complete` (all selected questions answered, no errors);
   otherwise the summary says `INCOMPLETE` and the exit code is 2.
+
+## 2026-12-04 · Extra gold pages for citations: `also_on` (Dinmukhamed)
+
+In the first agent run q001 (Halyk net income 2023) got the right number, 693,436, but the
+citation was scored as wrong. The agent cited `halyk_2023.pdf` p. 13 (statement of other
+comprehensive income, first line "Net income") and p. 153 (segment note, total column); the
+gold page is p. 12 (income statement). Both cited pages do hold the figure, so the agent was
+right and the metric was too strict: a figure is often printed on several pages.
+
+**Decision:** a question, and each input of a ratio question, may have an optional
+`also_on: [{source_file, source_page}, ...]`. `gold_locations()` adds these pages, so a
+citation of any of them counts. `check_questions` validates them like `source_file` /
+`source_page` (same company, year X or X+1 for the question itself).
+
+Only pages where the gold value was found in the page text are added, never guessed. For q001:
+pp. 13, 151, 153 of `halyk_2023.pdf`. p. 14 (statement of changes in equity) was left out on
+purpose: it shows 693,435, the part attributable to the bank's shareholders, not the same figure.
+Other questions get `also_on` when a run shows a citation of another page that holds the figure.

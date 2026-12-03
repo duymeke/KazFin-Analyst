@@ -152,7 +152,9 @@ read **by hand** from the PDFs (`eval/questions.json`):
 | `not_found` | data that is not in the reports; correct if the assistant refuses instead of guessing |
 
 For `numeric` and `text` questions we also check **citation accuracy**: the answer must cite the
-file and page where the gold figure was read. Gold values of ratios are computed from the
+file and page where the gold figure was read, or one of the pages listed in the question's
+`also_on` (the same figure printed again, e.g. in the statement of comprehensive income or a
+note). Gold values of ratios are computed from the
 hand-read base figures by the same calculator functions the agent uses. The design of the set
 (types, units, the comparative-year rule) is explained in `DECISIONS.md`.
 

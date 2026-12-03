@@ -83,11 +83,29 @@ def test_comparative_year_report_is_allowed():
         (lambda q: q[2].update(gold_value=1), "text question must have gold_value null"),
         (lambda q: q[3].update(gold_value=5), "not_found question must have gold_value null"),
         (lambda q: q[3].update(source_file="halyk_2023.pdf"), "source_file null"),
+        (lambda q: q[0].update(also_on={"source_page": 13}), "also_on must be a list"),
+        (lambda q: q[0].update(also_on=[13]), "also_on entry is not an object"),
+        (lambda q: q[0].update(also_on=[{"source_file": "kegoc_2023.pdf", "source_page": 1}]),
+         "also_on source_file kegoc_2023.pdf belongs to KEGOC"),
+        (lambda q: q[0].update(also_on=[{"source_file": "halyk_2023.pdf", "source_page": 0}]),
+         "also_on source_page must be"),
+        (lambda q: q[2].update(also_on=[{"source_file": "halyk_2022.pdf", "source_page": 3}]),
+         "also_on source_file halyk_2022.pdf belongs to Halyk Bank"),
+        (lambda q: q[1]["inputs"][0].update(also_on=[{"source_file": "halyk_2023.pdf"}]),
+         "input 'old': also_on source_page must be"),
     ],
 )
 def test_detects_problem(change, expected):
     errors = errors_for(change)
     assert any(expected in e for e in errors), errors
+
+
+def test_also_on_valid():
+    def change(q):
+        q[0]["also_on"] = [{"source_file": "halyk_2023.pdf", "source_page": 13}]
+        q[1]["inputs"][1]["also_on"] = [{"source_file": "halyk_2022.pdf", "source_page": 5}]
+
+    assert errors_for(change) == []
 
 
 def test_not_a_list():
