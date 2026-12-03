@@ -4,8 +4,8 @@
 
 Checks: required fields, unique ids, valid types, source_file listed in
 data/reports.json for the same company, report year equal to the question year
-or the next year (comparative column), units, ratio formulas and their input
-names, number types. "TODO" is allowed everywhere a hand-filled value goes;
+or the next year (comparative column), the same for `also_on` pages, units,
+ratio formulas and their input names, number types. "TODO" is allowed everywhere a hand-filled value goes;
 it is counted, not reported as an error.
 
 Exit code 1 if the file is invalid.
@@ -67,6 +67,24 @@ def _check_source(qid: str, where: str, company: str, file: Any, page: Any,
     return errors
 
 
+def _check_also_on(qid: str, where: str, company: str, place: dict[str, Any],
+                   manifest: dict[str, dict[str, Any]], years: set[int] | None) -> list[str]:
+    """Extra pages with the same figure: a list of {source_file, source_page}, checked like the main one."""
+    also_on = place.get("also_on")
+    if also_on is None:
+        return []
+    if not isinstance(also_on, list):
+        return [f"{qid}: {where}also_on must be a list of {{source_file, source_page}}, got {also_on!r}"]
+    errors = []
+    for extra in also_on:
+        if not isinstance(extra, dict):
+            errors.append(f"{qid}: {where}also_on entry is not an object: {extra!r}")
+            continue
+        errors += _check_source(qid, f"{where}also_on ", company, extra.get("source_file"),
+                                extra.get("source_page"), manifest, years)
+    return errors
+
+
 def check_item(item: Any, manifest: dict[str, dict[str, Any]]) -> list[str]:
     """All problems of one question, as readable messages."""
     if not isinstance(item, dict):
@@ -101,6 +119,7 @@ def check_item(item: Any, manifest: dict[str, dict[str, Any]]) -> list[str]:
             errors.append(f"{qid}: text question must have gold_value null")
         years = {year, year + 1} if year else None
         errors += _check_source(qid, "", company, item.get("source_file"), item.get("source_page"), manifest, years)
+        errors += _check_also_on(qid, "", company, item, manifest, years)
         return errors
 
     # numeric
@@ -113,6 +132,7 @@ def check_item(item: Any, manifest: dict[str, dict[str, Any]]) -> list[str]:
             errors.append(f"{qid}: unit for {company} must be {expected!r}, got {unit!r}")
         years = {year, year + 1} if year else None
         errors += _check_source(qid, "", company, item.get("source_file"), item.get("source_page"), manifest, years)
+        errors += _check_also_on(qid, "", company, item, manifest, years)
         return errors
 
     formula = item["formula"]
@@ -137,6 +157,7 @@ def check_item(item: Any, manifest: dict[str, dict[str, Any]]) -> list[str]:
         if not (_is_number(value) or value == TODO):
             errors.append(f"{qid}: {where}value must be a number (no quotes, no commas) or \"TODO\", got {value!r}")
         errors += _check_source(qid, where, company, inp.get("source_file"), inp.get("source_page"), manifest, None)
+        errors += _check_also_on(qid, where, company, inp, manifest, None)
     return errors
 
 
