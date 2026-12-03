@@ -156,6 +156,36 @@ def test_citation_ratio_any_input_page(page, ok):
     assert metrics.citation_correct(Answer("a", citations=[cite(page=page)]), ratio_item()) is ok
 
 
+
+@pytest.mark.parametrize(
+    "citation,ok",
+    [
+        (cite(page=10), True),  # main page still counts
+        (cite(page=11), True),  # extra page in the same file
+        (cite(page=7, source_file="halyk_2024.pdf"), True),  # comparative column of the next report
+        (cite(page=12), False),
+        (cite(page=7), False),  # page of the other file, wrong file
+    ],
+)
+def test_citation_also_on(citation, ok):
+    gold = item(also_on=[
+        {"source_file": "halyk_2023.pdf", "source_page": 11},
+        {"source_file": "halyk_2024.pdf", "source_page": 7},
+    ])
+    assert metrics.citation_correct(Answer("a", citations=[citation]), gold) is ok
+
+
+def test_citation_also_on_of_ratio_input():
+    gold = ratio_item()
+    gold["inputs"][1]["also_on"] = [{"source_file": "halyk_2023.pdf", "source_page": 40}]
+    assert metrics.citation_correct(Answer("a", citations=[cite(page=40)]), gold)
+
+
+@pytest.mark.parametrize("bad", [None, [], ["p. 11"], [{"source_file": "halyk_2023.pdf", "source_page": "TODO"}]])
+def test_citation_also_on_empty_or_bad_is_ignored(bad):
+    gold = item(also_on=bad)
+    assert metrics.gold_locations(gold) == {("halyk_2023.pdf", 10)}
+
 # --- text_correct -----------------------------------------------------------
 
 def text_item(keywords):

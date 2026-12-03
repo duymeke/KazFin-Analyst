@@ -11,6 +11,20 @@
     "gold_value": 693436,
     "source_file": "halyk_2023.pdf",
     "source_page": 12,
+    "also_on": [
+      {
+        "source_file": "halyk_2023.pdf",
+        "source_page": 13
+      },
+      {
+        "source_file": "halyk_2023.pdf",
+        "source_page": 151
+      },
+      {
+        "source_file": "halyk_2023.pdf",
+        "source_page": 153
+      }
+    ],
     "note": "Net income 2023: take the figure from the main statement of halyk_2023.pdf."
   },
   {

@@ -18,6 +18,11 @@ Which metric applies to which question type:
 A citation is correct when it points to the file and page where the gold
 figure was read (source_file + page), not to the question's year: the report
 for year X also holds the X-1 figures in its comparative column.
+
+The same figure is often printed on several pages (income statement, statement
+of comprehensive income, notes). The item and each input may list those extra
+pages in `also_on`: [{source_file, source_page}, ...]; a citation of any of them
+counts too.
 """
 
 from __future__ import annotations
@@ -60,8 +65,11 @@ def _is_page(page: Any) -> bool:
 
 
 def gold_locations(item: dict[str, Any]) -> set[tuple[str, int]]:
-    """(source_file, page) pairs where the gold figures were read: the item itself and its inputs."""
-    places = [item, *(item.get("inputs") or [])]
+    """(source_file, page) pairs that hold the gold figures: the item, its inputs and their `also_on`."""
+    places = []
+    for p in [item, *(item.get("inputs") or [])]:
+        places.append(p)
+        places += [a for a in p.get("also_on") or [] if isinstance(a, dict)]
     return {
         (_norm(p.get("source_file")), p["source_page"])
         for p in places
