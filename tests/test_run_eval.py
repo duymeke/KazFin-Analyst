@@ -141,3 +141,135 @@ def test_missing_index_stops_run(tmp_path, monkeypatch, capsys):
     assert code == 1
     assert "Setup error" in out and "scripts.build_index" in out
     assert not (tmp_path / "res").exists()
+
+
+# --- rate limits, --resume, --id / --company --------------------------------
+
+class RateLimitError(Exception):
+    """Same name as openai.RateLimitError."""
+
+
+class Status429(Exception):
+    status_code = 429
+
+
+@pytest.fixture(autouse=True)
+def no_dotenv(monkeypatch):
+    """Never read the developer's real .env in tests."""
+    monkeypatch.setattr(run_eval, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+
+def three_questions():
+    return [{**READY, "id": f"r{i}", "question": f"question {i}"} for i in (1, 2, 3)]
+
+
+class Scripted:
+    """Answer function that raises at chosen call numbers and records the questions asked."""
+
+    def __init__(self, fail_at=(), exc=RateLimitError("429 Too Many Requests")):
+        self.fail_at, self.exc, self.asked = set(fail_at), exc, []
+
+    def __call__(self, question):
+        self.asked.append(question)
+        if len(self.asked) in self.fail_at:
+            raise self.exc
+        return good_answer(question)
+
+
+@pytest.mark.parametrize("exc", [RateLimitError("429"), Status429("too many")])
+def test_rate_limit_stops_and_does_not_score_the_rest(exc):
+    fn = Scripted(fail_at={2}, exc=exc)
+    result = run_eval.evaluate("agent", three_questions(), fn)
+    assert fn.asked == ["question 1", "question 2"]  # question 3 never asked
+    assert result["stopped"] == "rate_limit" and result["complete"] is False
+    assert result["n_answered"] == 1 and result["pending_ids"] == ["r2", "r3"]
+    assert result["summary"]["numeric"] == {"correct": 1, "total": 1, "accuracy": 1.0}
+    assert "STOPPED" in run_eval.format_summary(result)
+
+
+def test_other_errors_are_not_scored_but_pending():
+    result = run_eval.evaluate("agent", three_questions(), Scripted(fail_at={2}, exc=TimeoutError("x")))
+    assert result["stopped"] == "" and result["n_errors"] == 1
+    assert result["summary"]["numeric"]["total"] == 2
+    assert result["pending_ids"] == ["r2"] and not result["complete"]
+    assert "Errors: 1" in run_eval.format_summary(result)
+
+
+def run_main(tmp_path, monkeypatch, fn, *args):
+    monkeypatch.setattr(run_eval, "get_answer_fn", lambda mode: fn)
+    qpath = write_questions(tmp_path, three_questions())
+    return run_eval.main(["--questions", str(qpath), "--out", str(tmp_path / "res"), *args])
+
+
+def test_main_stop_then_resume_merges_into_same_file(tmp_path, monkeypatch, capsys):
+    assert run_main(tmp_path, monkeypatch, Scripted(fail_at={2})) == 2
+    out = capsys.readouterr().out
+    files = list((tmp_path / "res").glob("agent-*.json"))
+    assert len(files) == 1 and "--resume" in out and "INCOMPLETE" in out
+
+    second = Scripted()
+    assert run_main(tmp_path, monkeypatch, second, "--resume", str(files[0])) == 0
+    assert second.asked == ["question 2", "question 3"]  # question 1 is not asked again
+    saved = json.loads(files[0].read_text(encoding="utf-8"))
+    assert saved["complete"] and saved["n_answered"] == 3 and saved["n_errors"] == 0
+    assert list((tmp_path / "res").glob("agent-*.json")) == files
+    assert "Complete: all 3" in capsys.readouterr().out
+
+
+def test_resume_retries_errors(tmp_path, monkeypatch):
+    run_main(tmp_path, monkeypatch, Scripted(fail_at={1}, exc=TimeoutError("x")))
+    path = next((tmp_path / "res").glob("agent-*.json"))
+    second = Scripted()
+    assert run_main(tmp_path, monkeypatch, second, "--resume", str(path)) == 0
+    assert second.asked == ["question 1"]
+
+
+def test_resume_rescores_saved_answers_with_current_gold(tmp_path, monkeypatch):
+    run_main(tmp_path, monkeypatch, Scripted(fail_at={3}, exc=TimeoutError("x")))
+    path = next((tmp_path / "res").glob("agent-*.json"))
+    questions = three_questions()
+    questions[0]["gold_value"] = 200.0  # gold corrected after the first run
+    qpath = write_questions(tmp_path, questions)
+    second = Scripted()
+    monkeypatch.setattr(run_eval, "get_answer_fn", lambda mode: second)
+    run_eval.main(["--questions", str(qpath), "--resume", str(path)])
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert second.asked == ["question 3"]
+    assert saved["summary"]["numeric"]["correct"] == 2  # r1 now wrong, no new LLM call
+
+
+def test_resume_refuses_another_model(tmp_path, monkeypatch, capsys):
+    run_main(tmp_path, monkeypatch, Scripted(fail_at={2}))
+    path = next((tmp_path / "res").glob("agent-*.json"))
+    monkeypatch.setenv("LLM_MODEL", "other-model")
+    assert run_main(tmp_path, monkeypatch, Scripted(), "--resume", str(path)) == 1
+    assert "Cannot resume" in capsys.readouterr().out
+
+
+def test_resume_refuses_another_mode(tmp_path, monkeypatch, capsys):
+    run_main(tmp_path, monkeypatch, Scripted(fail_at={2}))
+    path = next((tmp_path / "res").glob("agent-*.json"))
+    assert run_main(tmp_path, monkeypatch, Scripted(), "--baseline", "--resume", str(path)) == 1
+    assert "'agent' run" in capsys.readouterr().out
+
+
+def test_resume_with_filters_is_rejected(tmp_path, monkeypatch, capsys):
+    assert run_main(tmp_path, monkeypatch, Scripted(), "--resume", "x.json", "--id", "r1") == 1
+
+
+def test_immediate_rate_limit_saves_nothing(tmp_path, monkeypatch, capsys):
+    assert run_main(tmp_path, monkeypatch, Scripted(fail_at={1})) == 2
+    assert not (tmp_path / "res").exists()
+    assert "nothing saved" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("args,asked", [
+    (["--id", "r3", "r1"], ["question 1", "question 3"]),
+    (["--company", "x"], ["question 1", "question 2", "question 3"]),
+    (["--company", "Nobody"], []),
+])
+def test_id_and_company_filters(tmp_path, monkeypatch, args, asked):
+    fn = Scripted()
+    run_main(tmp_path, monkeypatch, fn, *args)
+    assert fn.asked == asked
