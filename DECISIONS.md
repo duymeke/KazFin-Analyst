@@ -615,3 +615,23 @@ questions (q001–q003, q005, q008, q017–q020, q025, q029, q032 and their inpu
 was checked against the page text (raw or OCR); KEGOC writes thousands with dots (43.396.389).
 The other gold figures have no retrieval case; for them `also_on` is still added by hand when a
 run shows a citation of another page that holds the figure.
+
+## 2026-12-04 · Baseline: figures with scale words (Dinmukhamed)
+
+**Problem.** The baseline answers from memory and often writes figures in its own unit:
+"about KZT 0.69 trillion" for a gold value of 693,436 million KZT. `numbers_in_text` took only
+0.69, so such an answer was scored wrong even when it was within 1%. The comparison with the
+agent would then partly measure the unit, not the knowledge.
+
+**Decision.** In `eval/run_eval.py`, a figure followed by a scale word (thousand, million /
+mln / mn, billion / bn, trillion / tn / trn) is also given in thousands and in millions of KZT,
+the units of all our gold values (KEGOC: thousand KZT; Halyk Bank, Kcell: million KZT). The
+figure as written stays first. Only the baseline uses this parser; the agent copies figures from
+the chunks in the report's unit (prompt rule 3), so nothing changes for it.
+
+**Why it is fair.** Each extra value is the same amount in another unit, and the two units are
+1000x apart, so at ±1% only the one in the gold's unit can match. A wrong figure stays wrong.
+
+**Resume.** `--resume` of a baseline run now reads the figures again from the saved answer
+text, so the 29 baseline answers already saved are scored with the new rule without new LLM
+calls.

@@ -18,7 +18,8 @@ questions are not scored, so they cannot lower the accuracy. Continue later
 with --resume <file>: it runs only the questions without an answer (and the
 ones that failed with an error) and writes the merged result to the same file.
 Saved answers are scored again against the current gold values, so a corrected
-gold value does not need a new LLM call. A run is final only when it says
+gold value does not need a new LLM call. For the baseline the figures are also
+read again from the saved text, with the current numbers_in_text(). A run is final only when it says
 "Complete" (every selected question answered, no errors).
 
 Prints a summary table and saves eval/results/<mode>-<YYYYMMDD-HHMMSS>.json.
@@ -53,6 +54,11 @@ Give the figure with its unit. If you do not know the answer, reply exactly: "{N
 """
 
 _NUMBER_RE = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
+_SCALES = {
+    "thousand": 1e3, "million": 1e6, "mln": 1e6, "mn": 1e6,
+    "billion": 1e9, "bn": 1e9, "trillion": 1e12, "tn": 1e12, "trn": 1e12,
+}
+_SCALE_RE = re.compile(r"\s*(" + "|".join(sorted(_SCALES, key=len, reverse=True)) + r")s?\b", re.IGNORECASE)
 
 AnswerFn = Callable[[str], Answer]
 
@@ -64,13 +70,26 @@ def load_questions(path: Path = QUESTIONS_PATH) -> list[dict[str, Any]]:
 
 
 def numbers_in_text(text: str) -> list[float]:
-    """Figures written in a plain-text answer; bare years (2000-2100) are skipped."""
+    """Figures written in a plain-text answer; bare years (2000-2100) are skipped.
+
+    A figure with a scale word ("0.69 trillion", "693.4 bn") is also given in thousands
+    and in millions of KZT, the units of our gold values, so the baseline is not scored
+    wrong only for writing a figure in another unit. The figure as written stays first.
+    """
     numbers = []
-    for token in _NUMBER_RE.findall(text):
+    for match in _NUMBER_RE.finditer(text):
+        token = match.group()
         value = float(token.replace(",", ""))
         if "." not in token and "," not in token and 2000 <= value <= 2100:
             continue
         numbers.append(value)
+        scale = _SCALE_RE.match(text, match.end())
+        if scale:
+            in_tenge = value * _SCALES[scale.group(1).lower()]
+            for unit in (1e3, 1e6):  # thousand KZT (KEGOC), million KZT (Halyk Bank, Kcell)
+                converted = round(in_tenge / unit, 6)
+                if converted != value and converted not in numbers:
+                    numbers.append(converted)
     return numbers
 
 
@@ -178,7 +197,10 @@ def evaluate(
     for q in selected:
         old = old_rows.get(q.get("id"))
         if old is not None and old.get("question") == q["question"]:
-            rows.append(_row(q, _answer_from_dict(old["answer"]), "", old.get("seconds", 0)))
+            ans = _answer_from_dict(old["answer"])
+            if mode == "baseline" and ans.found:
+                ans.numbers = numbers_in_text(ans.text)  # the parsing rules may have changed since
+            rows.append(_row(q, ans, "", old.get("seconds", 0)))
             continue
         if stopped:
             continue
