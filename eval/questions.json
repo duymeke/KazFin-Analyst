@@ -18,6 +18,10 @@
       },
       {
         "source_file": "halyk_2023.pdf",
+        "source_page": 14
+      },
+      {
+        "source_file": "halyk_2023.pdf",
         "source_page": 151
       },
       {
@@ -39,6 +43,16 @@
     "gold_value": 18548414,
     "source_file": "halyk_2024.pdf",
     "source_page": 9,
+    "also_on": [
+      {
+        "source_file": "halyk_2024.pdf",
+        "source_page": 149
+      },
+      {
+        "source_file": "halyk_2024.pdf",
+        "source_page": 152
+      }
+    ],
     "note": "Total assets 2024: take the figure from the main statement of halyk_2024.pdf. Corrected: 17,003,325 was the 'Kazakhstan' geographic segment from the notes (p.152), not consolidated total assets."
   },
   {
@@ -53,6 +67,12 @@
     "gold_value": 1911234,
     "source_file": "halyk_2022.pdf",
     "source_page": 10,
+    "also_on": [
+      {
+        "source_file": "halyk_2022.pdf",
+        "source_page": 13
+      }
+    ],
     "note": "Total equity 2022: take the figure from the main statement of halyk_2022.pdf."
   },
   {
@@ -90,7 +110,25 @@
         "label": "Net income 2023",
         "value": 693436,
         "source_file": "halyk_2023.pdf",
-        "source_page": 12
+        "source_page": 12,
+        "also_on": [
+          {
+            "source_file": "halyk_2023.pdf",
+            "source_page": 13
+          },
+          {
+            "source_file": "halyk_2023.pdf",
+            "source_page": 14
+          },
+          {
+            "source_file": "halyk_2023.pdf",
+            "source_page": 151
+          },
+          {
+            "source_file": "halyk_2023.pdf",
+            "source_page": 153
+          }
+        ]
       }
     ],
     "gold_answer": "25.23 %",
@@ -174,7 +212,17 @@
         "label": "Total assets 2024",
         "value": 18548414,
         "source_file": "halyk_2024.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "halyk_2024.pdf",
+            "source_page": 149
+          },
+          {
+            "source_file": "halyk_2024.pdf",
+            "source_page": 152
+          }
+        ]
       }
     ],
     "gold_answer": "19.71 %",
@@ -310,7 +358,13 @@
         "label": "Net income 2023",
         "value": 43396389,
         "source_file": "kegoc_2023.pdf",
-        "source_page": 10
+        "source_page": 10,
+        "also_on": [
+          {
+            "source_file": "kegoc_2023.pdf",
+            "source_page": 13
+          }
+        ]
       },
       {
         "name": "revenue",
@@ -338,14 +392,26 @@
         "label": "Net income 2023",
         "value": 43396389,
         "source_file": "kegoc_2023.pdf",
-        "source_page": 10
+        "source_page": 10,
+        "also_on": [
+          {
+            "source_file": "kegoc_2023.pdf",
+            "source_page": 13
+          }
+        ]
       },
       {
         "name": "equity",
         "label": "Total equity at end of 2023",
         "value": 685719134,
         "source_file": "kegoc_2023.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kegoc_2023.pdf",
+            "source_page": 55
+          }
+        ]
       }
     ],
     "gold_answer": "6.33 %",
@@ -366,14 +432,34 @@
         "label": "Total liabilities 2024",
         "value": 327144288,
         "source_file": "kegoc_2024.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kegoc_2024.pdf",
+            "source_page": 45
+          },
+          {
+            "source_file": "kegoc_2024.pdf",
+            "source_page": 58
+          }
+        ]
       },
       {
         "name": "total_equity",
         "label": "Total equity 2024",
         "value": 769921817,
         "source_file": "kegoc_2024.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kegoc_2024.pdf",
+            "source_page": 13
+          },
+          {
+            "source_file": "kegoc_2024.pdf",
+            "source_page": 58
+          }
+        ]
       }
     ],
     "gold_answer": "0.42 x",
@@ -394,7 +480,17 @@
         "label": "Revenue 2022",
         "value": 217255548,
         "source_file": "kegoc_2022.pdf",
-        "source_page": 10
+        "source_page": 10,
+        "also_on": [
+          {
+            "source_file": "kegoc_2022.pdf",
+            "source_page": 31
+          },
+          {
+            "source_file": "kegoc_2022.pdf",
+            "source_page": 43
+          }
+        ]
       },
       {
         "name": "new",
@@ -479,6 +575,12 @@
     "gold_value": 235467,
     "source_file": "kcell_2024.pdf",
     "source_page": 9,
+    "also_on": [
+      {
+        "source_file": "kcell_2024.pdf",
+        "source_page": 44
+      }
+    ],
     "note": "Revenue 2024: take the figure from the main statement of kcell_2024.pdf."
   },
   {
@@ -537,14 +639,30 @@
         "label": "Net income 2024",
         "value": 10159,
         "source_file": "kcell_2024.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kcell_2024.pdf",
+            "source_page": 10
+          },
+          {
+            "source_file": "kcell_2024.pdf",
+            "source_page": 33
+          }
+        ]
       },
       {
         "name": "revenue",
         "label": "Revenue 2024",
         "value": 235467,
         "source_file": "kcell_2024.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kcell_2024.pdf",
+            "source_page": 44
+          }
+        ]
       }
     ],
     "gold_answer": "4.31 %",
@@ -621,14 +739,26 @@
         "label": "Revenue 2023",
         "value": 223747,
         "source_file": "kcell_2023.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kcell_2023.pdf",
+            "source_page": 46
+          }
+        ]
       },
       {
         "name": "new",
         "label": "Revenue 2024",
         "value": 235467,
         "source_file": "kcell_2024.pdf",
-        "source_page": 9
+        "source_page": 9,
+        "also_on": [
+          {
+            "source_file": "kcell_2024.pdf",
+            "source_page": 44
+          }
+        ]
       }
     ],
     "gold_answer": "5.24 %",
