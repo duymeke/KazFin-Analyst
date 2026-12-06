@@ -107,3 +107,14 @@ def test_load_companies_falls_back(tmp_path):
     expected = ["All", *backend.DEFAULT_COMPANIES]
     assert backend.load_companies(bad) == expected
     assert backend.load_companies(tmp_path / "missing.json") == expected
+
+
+def test_load_reports_skips_skipped_and_survives_bad_file(tmp_path):
+    manifest = tmp_path / "reports.json"
+    manifest.write_text(
+        '{"reports": [{"file": "a_2023.pdf", "company": "A", "year": 2023},'
+        ' {"file": "b_2023.pdf", "company": "B", "year": 2023, "skip": true}]}',
+        encoding="utf-8",
+    )
+    assert backend.load_reports(manifest) == [{"company": "A", "year": 2023, "file": "a_2023.pdf"}]
+    assert backend.load_reports(tmp_path / "missing.json") == []
