@@ -37,20 +37,11 @@ HOW TO FILL THIS IN (delete this comment before the tag):
 
 ## Berikzhan: agent loop, calculator tools, prompts
 
-**What I delegated.** TODO (Berikzhan)
+**What I delegated.** I asked Claude Code to write the agent layer: the LLM client, the calculator tools, the tool-calling loop, the prompts and their tests, and later to connect the real retriever. I ran the live checks with a real model myself and sent the output back to the agent.
 
-**Where the agent failed, and how I noticed.** TODO (Berikzhan)
+**Where the agent failed, and how I noticed.** First, it recommended a `nemotron` model from its description, without testing it. `ask.py` printed an empty line. A raw API call showed that even "Say hello" returned no text. We changed the model and fixed our code, which had shown an empty reply as an answer. Second, on the real index the prompt rules were not enough: for Kcell the model answered without any search and gave figures about 3x too high. The `-v` log had no tool call and the answer had no sources. We moved the rules into code checks and added `difference` and `total` tools, because the model had no tool for subtraction.
 
-**What I would do differently.** TODO (Berikzhan)
-
-> Material (delete after writing):
-> - The agent recommended `nemotron` by its description, untested: empty replies (`ask.py -v`).
-> - Empty model replies were shown as an empty answer (bug in our code).
-> - API key pasted into the agent chat (our mistake): the key was deleted and replaced.
-> - First run on the real index: wrong in 2 of 4; second run: the model subtracted by itself
->   despite the "no arithmetic" rule → guards in code instead of prompt rules only.
-> - Final eval: those guards rejected 3 KEGOC answers where the model skipped the search
->   (`eval/results.md`, type 1): the cost of the safety checks.
+**What I would do differently.** I would test a model on a few real questions before choosing it, and try the agent on real reports earlier, not only on stub data. The code checks have a cost: in the final run they rejected 3 KEGOC questions where the model skipped the search. I would try running the first search in code.
 
 ## Zangar: Streamlit UI, evaluation, README
 
