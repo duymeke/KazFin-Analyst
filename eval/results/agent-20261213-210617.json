@@ -1,0 +1,1481 @@
+{
+  "mode": "agent",
+  "model": "baidu/ernie-5.5-flash-preview",
+  "started": "2026-12-13T21:06:17",
+  "updated": "2026-12-13T21:06:17",
+  "selected_ids": [
+    "q001",
+    "q002",
+    "q003",
+    "q004",
+    "q005",
+    "q006",
+    "q007",
+    "q008",
+    "q009",
+    "q010",
+    "q011",
+    "q012",
+    "q013",
+    "q014",
+    "q015",
+    "q016",
+    "q017",
+    "q018",
+    "q019",
+    "q020",
+    "q021",
+    "q022",
+    "q023",
+    "q024",
+    "q025",
+    "q026",
+    "q027",
+    "q028",
+    "q029",
+    "q030",
+    "q031",
+    "q032",
+    "q033",
+    "q034",
+    "q035",
+    "q036"
+  ],
+  "n_questions": 36,
+  "n_answered": 36,
+  "n_errors": 0,
+  "pending_ids": [],
+  "stopped": "",
+  "complete": true,
+  "skipped_todo": 0,
+  "summary": {
+    "numeric": {
+      "correct": 20,
+      "total": 24,
+      "accuracy": 0.8333
+    },
+    "citation": {
+      "correct": 24,
+      "total": 30,
+      "accuracy": 0.8
+    },
+    "text": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "not_found": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    }
+  },
+  "by_company": {
+    "Halyk Bank": {
+      "numeric": {
+        "correct": 7,
+        "total": 8,
+        "accuracy": 0.875
+      },
+      "citation": {
+        "correct": 9,
+        "total": 10,
+        "accuracy": 0.9
+      },
+      "text": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1.0
+      },
+      "not_found": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1.0
+      }
+    },
+    "KEGOC": {
+      "numeric": {
+        "correct": 5,
+        "total": 8,
+        "accuracy": 0.625
+      },
+      "citation": {
+        "correct": 5,
+        "total": 10,
+        "accuracy": 0.5
+      },
+      "text": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1.0
+      },
+      "not_found": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1.0
+      }
+    },
+    "Kcell": {
+      "numeric": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1.0
+      },
+      "citation": {
+        "correct": 10,
+        "total": 10,
+        "accuracy": 1.0
+      },
+      "text": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1.0
+      },
+      "not_found": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      }
+    },
+    "Kaspi.kz": {
+      "numeric": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "citation": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "by_type": {
+    "numeric": {
+      "numeric": {
+        "correct": 11,
+        "total": 12,
+        "accuracy": 0.9167
+      },
+      "citation": {
+        "correct": 11,
+        "total": 12,
+        "accuracy": 0.9167
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    },
+    "ratio": {
+      "numeric": {
+        "correct": 9,
+        "total": 12,
+        "accuracy": 0.75
+      },
+      "citation": {
+        "correct": 10,
+        "total": 12,
+        "accuracy": 0.8333
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    },
+    "text": {
+      "numeric": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "citation": {
+        "correct": 3,
+        "total": 6,
+        "accuracy": 0.5
+      },
+      "text": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1.0
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    },
+    "not_found": {
+      "numeric": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "citation": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "q001",
+      "question": "What was Halyk Bank's net income in 2023?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Halyk Bank's net income for 2023 was 693,436 million KZT (Halyk Bank 2023, p. 13).\n\nThat figure comes from the 2023 consolidated statement of other comprehensive income (which starts with net income) in the 2023 report, and it matches the net income line in the segment note (Halyk Bank 2023, p. 153). The 2022 comparative, restated, was 569,478 million KZT (Halyk Bank 2023, p. 13).",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 13,
+            "snippet": "@ Halyk\nJSC Halyk Bank\nConsolidated Statement of Other Comprehensive Income\nfor the years ended 31 December 2023 and 2022\n(Millions of Kazakhstani Tenge)\nYear ended\nYear ended   31 December\n31 December   2022\n2023   (restated)*\nNet income   693,436   569,478\nOther comprehensive income:\nItems that..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 153,
+            "snippet": "Units: (Millions of Kazakhstani Tenge)\n(181,029)   (50,052)   (244,589)   (1,459,256)\nSegment result   37,111   359,143   114,944   245,388   58,188   814,774\nIncome before income tax expense   37,111   359,143   114,944   245,388   58,188   814,774\nIncome tax expense   -   -   -   -   (121,338) ..."
+          }
+        ],
+        "numbers": [
+          693436.0,
+          569478.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.43
+    },
+    {
+      "id": "q002",
+      "question": "What were Halyk Bank's total assets at the end of 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Halyk Bank's total assets at the end of 2024 were **18,548,414 million KZT** (Halyk Bank 2024, p. 9).\n\nThis is from the statement of financial position in the 2024 annual report (comparative 2023: 15,494,368 million KZT), and it matches total liabilities and equity of 18,548,414 million KZT (Halyk Bank 2024, p. 9).",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 9,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\nand equipment and intangible assets   14   285,299   226,170\nInsurance contract assets   16   2,314   10,289\nReinsurance contract assets   38,400   22,776\nOther assets   17, 37   197,183   173,662\nTotal assets before assets classified as held for sale   18,5..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 9,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\ncontract liabilities   -   5321\nOther liabilities   22   299,931   242,756\nTotal liabilities before liabilities directly attributable to assets held for sale   15,480,365   12,958,992\nLiabilities directly attributable to assets held for sale   15,   -   58,4..."
+          }
+        ],
+        "numbers": [
+          18548414.0,
+          15494368.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.63
+    },
+    {
+      "id": "q003",
+      "question": "What was Halyk Bank's total equity at the end of 2022?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "**Total equity at the end of 2022: 1,911,234 million KZT** (Halyk Bank 2022, p. 10) (Halyk Bank 2022 consolidated statement of financial position).\n\nBreakdown from the same statement (millions of KZT):\n- Total equity attributable to owners of the Group: 1,911,225 (Halyk Bank 2022, p. 10)\n- Non-controlling interest: 9 (Halyk Bank 2022, p. 10)\n\nComparative (31 December 2021): 1,573,604 million KZT (Halyk Bank 2022, p. 10).",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2022,
+            "source_file": "halyk_2022.pdf",
+            "page": 10,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\n10,517,766\nEQUITY\nShare capital   21   209,027   209,027\nShare premium reserve   7,966   9,067\nTreasury shares   21   (260,535)   (259,322)\nRetained earnings and other reserves   1,954,767   1,614,824\nTotal equity attributable to owners of the Group   1,911,..."
+          }
+        ],
+        "numbers": [
+          1911234.0,
+          1911225.0,
+          9.0,
+          1573604.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.63
+    },
+    {
+      "id": "q004",
+      "question": "How much cash and cash equivalents did Halyk Bank have at the end of 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Cash and cash equivalents at the end of 2024 were **1,473,802 million KZT** (Halyk Bank 2024, p. 9), confirmed by the cash flow statement's \"CASH AND CASH EQUIVALENTS, end of the year\" of 1,473,802 (Halyk Bank 2024, p. 15) and Note 5 (Halyk Bank 2024, p. 62).",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 9,
+            "snippet": "@ Halyk\nJSC Halyk Bank\nConsolidated Statement of Financial Position\nas at 31 December 2024 and 2023\n(millions of Kazakhstani Tenge)\n31 December   31 December\nNotes   2024   2023\nASSETS\nCash and cash equivalents   5   1,473,802   1,377,315\nObligatory reserves   6   306,330   244,866\nFinancial asse..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 15,
+            "snippet": "Units: (Millions of Kazakhstani Tenge)\nin foreign exchange rates on cash and cash equivalents   10,840   (73,356)\nNet change in cash and cash equivalents   96,487   (651,516)\nCASH AND CASH EQUIVALENTS, beginning of the year   5   1,377,315   2,028,831\nCASH AND CASH EQUIVALENTS, end of the year   ..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 62,
+            "snippet": "Units: (Millions of Kazakhstani Tenge)\ncash equivalents\nCash and cash equivalents comprise:\n31 December   31 December\n2024   2023\nCash on hand   271,019   314,055\nCorrespondent accounts with Organization for Economic Co-operation and\nDevelopment countries (the “OECD”) based banks   237,969   360,..."
+          }
+        ],
+        "numbers": [
+          1473802.0,
+          5.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.99
+    },
+    {
+      "id": "q005",
+      "question": "By how many percent did Halyk Bank's net income change from 2022 to 2023?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Net income rose 21.77% from 2022 to 2023.\n\n- 2023 net income: 693,436 million KZT (Halyk Bank 2023, p. 12)\n- 2022 net income (restated comparative): 569,478 million KZT (Halyk Bank 2023, p. 12)",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 12,
+            "snippet": "29   (131,847)   (115,968)\nNet reinsurance expense   29   (55,077)   (51,278)\nNON-INTEREST EXPENSES   (405,547)   (375,369)\nPROFIT FOR THE YEAR BEFORE TAX   814,774   675,196\nIncome tax expense   21   (121,338)   (105,718)\nNET INCOME   693,436   569,478\nAttributable to:\nNon-controlling interest  ..."
+          }
+        ],
+        "numbers": [
+          21.77,
+          693436.0,
+          569478.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": false,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.48
+    },
+    {
+      "id": "q006",
+      "question": "What was Halyk Bank's return on equity (ROE) in 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "**ROE for 2024: 30.02%**\n\nBased on (all figures in millions of Kazakhstani Tenge, from the 2024 consolidated statements):\n- Net income: 920,991 (Halyk Bank 2024, p. 10)\n- Total equity (as at 31 December 2024): 3,068,049 (Halyk Bank 2024, p. 9)\n\nROE = 920,991 / 3,068,049 = 30.02%",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 10,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\n(440,431)\nPROFIT FOR THE YEAR BEFORE TAX   1,101,893   814,774\nIncome tax expense   21   (180,902)   (121,338)\nNET INCOME   920,991   693,436\nAttributable to:\nNon-controlling interest   3   1\nCommon shareholders   920,988   693,435\n920,991   693,436\nEARNINGS..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 9,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\ncontract liabilities   -   5321\nOther liabilities   22   299,931   242,756\nTotal liabilities before liabilities directly attributable to assets held for sale   15,480,365   12,958,992\nLiabilities directly attributable to assets held for sale   15,   -   58,4..."
+          }
+        ],
+        "numbers": [
+          30.02,
+          920991.0,
+          3068049.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.25
+    },
+    {
+      "id": "q007",
+      "question": "What was Halyk Bank's debt-to-equity ratio at the end of 2023?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "**Debt-to-equity ratio at the end of 2023: 5.26**\n\nBased on the consolidated statement of financial position in the 2023 report (millions of Kazakhstani Tenge):\n- Total liabilities: 13,017,414 million KZT (Halyk Bank 2023, p. 11)\n- Total equity: 2,476,954 million KZT (Halyk Bank 2023, p. 11)",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 11,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\n10,628   2,276\nDebt securities issued   20, 37   653,393   462,817   499,812\nCurrent income tax liability   21   946   12,358   11,539\nDeferred tax liability   21   59,799   74,147   71,400\nProvisions   24   11,695   13,773   13,193\nInsurance contract liabil..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 11,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\nearnings and other reserves   2,517,764   2,055,775   1,700,190\nTotal equity attributable to owners of the Group   2,476,944   2,012,233   1,658,962\nNon-controlling interest   10   9   8\nTotal equity   2,476,954   2,012,242   1,658,970\nTOTAL LIABILITIES AND ..."
+          }
+        ],
+        "numbers": [
+          5.26,
+          13017414.0,
+          2476954.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.8
+    },
+    {
+      "id": "q008",
+      "question": "By how many percent did Halyk Bank's total assets change from 2023 to 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Total assets grew **19.71%** from 2023 to 2024.\n\n- 2024: 18,548,414 million KZT (Halyk Bank 2024, p. 9)\n- 2023: 15,494,368 million KZT (Halyk Bank 2024, p. 9)\n\nBoth figures come from the Consolidated Statement of Financial Position in the 2024 annual report.",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 9,
+            "snippet": "Units: (millions of Kazakhstani Tenge)\nand equipment and intangible assets   14   285,299   226,170\nInsurance contract assets   16   2,314   10,289\nReinsurance contract assets   38,400   22,776\nOther assets   17, 37   197,183   173,662\nTotal assets before assets classified as held for sale   18,5..."
+          }
+        ],
+        "numbers": [
+          19.71,
+          18548414.0,
+          15494368.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.48
+    },
+    {
+      "id": "q009",
+      "question": "Which audit firm audited Halyk Bank's financial statements for 2024?",
+      "company": "Halyk Bank",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Deloitte LLP audited Halyk Bank's consolidated financial statements for 2024 (Halyk Bank 2024, p. 8).\n\nThe auditor's report was signed by Roman Sattarew (Engagement Partner, Qualified Auditor) and Zhangir Zhilysbayev (General Director, Deloitte LLP), dated 12 March 2025 in Almaty (Halyk Bank 2024, p. 8).",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2024,
+            "source_file": "halyk_2024.pdf",
+            "page": 8,
+            "snippet": "From the matters communicated with those charged with governance, we determine those\nmatters that were of most significance in the audit of the consolidated financial statements\nof the current period and are therefore the key audit matters. We describe these matters in\nour auditor’s report unless..."
+          }
+        ],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.69
+    },
+    {
+      "id": "q010",
+      "question": "In which currency does Halyk Bank present its 2023 financial statements?",
+      "company": "Halyk Bank",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Halyk Bank presents its 2023 consolidated financial statements in Kazakhstani Tenge (KZT / Tenge), in millions (Halyk Bank 2023, p. 20).\n\n- \"The presentation currency of the consolidated financial statements is KZT\" (Halyk Bank 2023, p. 21)\n- \"These consolidated financial statements are presented in millions of Kazakhstani Tenge (\"KZT\" or \"Tenge\")...\" (Halyk Bank 2023, p. 20)",
+        "citations": [
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 20,
+            "snippet": "Units: (Millions of Kazakhstani Tenge)\neconomic conditions, including projections of cash flows, profit and capital resources.\nThese consolidated financial statements are presented in millions of Kazakhstani Tenge\n(“KZT” or “Tenge”), except for earnings per share amounts and unless otherwise indi..."
+          },
+          {
+            "company": "Halyk Bank",
+            "year": 2023,
+            "source_file": "halyk_2023.pdf",
+            "page": 21,
+            "snippet": "Units: (Millions of Kazakhstani Tenge)\nafter the date of the consolidated statement\nof financial position (current) and more than 12 months after the date of the consolidated statement of\nfinancial position (non-current) is presented in Note 31.\nFunctional currency\nItems included in the financial..."
+          }
+        ],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": true,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.33
+    },
+    {
+      "id": "q011",
+      "question": "What was Halyk Bank's net income in 2019?",
+      "company": "Halyk Bank",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports. No chunks were returned for Halyk Bank's 2019 net income (searches for 2019 and the 2020 comparative returned nothing).",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 3.68
+    },
+    {
+      "id": "q012",
+      "question": "What dividend per share will Halyk Bank pay for 2025?",
+      "company": "Halyk Bank",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports. The reports only disclose dividends already paid — 35.00 KZT per ordinary share paid in 2024 (for 2023) and 25.38 KZT paid in 2023 (for 2022)  — with no dividend per share declared for 2025.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 3.71
+    },
+    {
+      "id": "q013",
+      "question": "What was KEGOC's revenue in 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "KEGOC's revenue in 2023 was **252,136,383 thousand tenge** (KEGOC 2023, p. 10), per the consolidated statement of comprehensive income for the year ended 31 December 2023 (2022 comparative: 217,255,548 thousand tenge).",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 10,
+            "snippet": "Kazakhstan Electricity Grid Operating Company JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2023\nIn thousands of tenge   Notes   2023   2022\nRevenue from contracts with customers   20   252,136,383   217,255,548\nCost of sales..."
+          }
+        ],
+        "numbers": [
+          252136383.0,
+          217255548.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.99
+    },
+    {
+      "id": "q014",
+      "question": "What was KEGOC's net income in 2024?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports: the model answered without searching the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.6
+    },
+    {
+      "id": "q015",
+      "question": "What were KEGOC's total liabilities at the end of 2022?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "KEGOC's total liabilities at 31 December 2022 were **333,047,025 thousand tenge** (in thousands of tenge).\n\n- Consolidated statement of financial position, 2022 column: Total liabilities 333,047,025 (KEGOC 2022, p. 9)\n- Corroborated in the book value per share note: \"Less: total liabilities (333,047,025)\" for 2022 (KEGOC 2022, p. 39)",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2022,
+            "source_file": "kegoc_2022.pdf",
+            "page": 9,
+            "snippet": "Units: In thousands of Tenge\ncurrent portion   15   5,530,813\n13,854,307\nBonds payable, current portion   16   6,058,889\n4,562,983\nTrade and other accounts payable, current portion   17   21,713,025   18,512,531\nDividends payable   14   17,014,309\nad\nContract liabilities   1,669,590   2,064,346\nD..."
+          },
+          {
+            "company": "KEGOC",
+            "year": 2022,
+            "source_file": "kegoc_2022.pdf",
+            "page": 39,
+            "snippet": "outstanding during the period. The Group had weighted average number of common shares in circulation\nin the amount of 259,998,610 shares during the year ended 31 December 2022 (for the year ended 31 December 2021:\n259,998,610 shares). For the year ended 31 December 2022 and 2021, basic and dilute..."
+          }
+        ],
+        "numbers": [
+          333047025.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.65
+    },
+    {
+      "id": "q016",
+      "question": "How much cash and cash equivalents did KEGOC have at the end of 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "KEGOC's cash and cash equivalents at the end of 2023 were 45,528,523 thousand KZT (KEGOC 2023, p. 8).\n\n- Statement of financial position: Cash and cash equivalents 45,528,523 thousand tenge (31 December 2023), vs 27,563,092 thousand tenge a year earlier (KEGOC 2023, p. 8)\n- Note 13 \"Cash and cash equivalents\" total: 45,528,523 thousand tenge for 2023 (KEGOC 2023, p. 42)\n- Cash flow statement: \"Cash and cash equivalents, as at 31 December\" 45,528,523 thousand tenge (KEGOC 2023, p. 12)\n\nAll figures are from KEGOC's 2023 consolidated IFRS statements, in thousands of tenge.",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 8,
+            "snippet": "Units: In thousands of tenge\n128.400\nOther current assets   10   2,733,677   1,649,971\nOther financial assets, current portion   11   30,589,367   57,196,672\nRestricted cash   12   1,846,056   1,015,462\nCash and cash equivalents   13   45,528,523   27,563,092\n120,370,547   112,679,400\nTotal asset..."
+          },
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 42,
+            "snippet": "2023   2022\nShort-term deposits, in tenge   23,483,049   22,775,139\nCash in reverse REPO transactions   20,056,276   −\nShort-term deposits, in foreign currencies   1,202,172   −\nCurrent accounts with banks, in tenge   753.716   4,918,470\nCurrent accounts with banks, in foreign currencies   55.054..."
+          },
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 12,
+            "snippet": "Units: In thousands of tenge\npaid on loans   27   (22.358)   -\nNet cash flows used in investing activities   (28,085,886)   (31,208,604)\nFinancing activities\nReceipt of cash from the sale of shares   14   22,665,883   -\nShare issue costs   14   (542.680)   -\nIssue of bonds   28   16,867,598   16,..."
+          }
+        ],
+        "numbers": [
+          45528523.0,
+          27563092.0,
+          13.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.48
+    },
+    {
+      "id": "q017",
+      "question": "What was KEGOC's net profit margin in 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "KEGOC's net profit margin for 2023 was 17.21%.\n\nBased on the consolidated statement of comprehensive income for the year ended 31 December 2023 (in thousands of tenge):\n- Revenue from contracts with customers: 252,136,383 thousand KZT (KEGOC 2023, p. 10)\n- Profit for the year: 43,396,389 thousand KZT (KEGOC 2023, p. 10)",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 10,
+            "snippet": "Kazakhstan Electricity Grid Operating Company JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2023\nIn thousands of tenge   Notes   2023   2022\nRevenue from contracts with customers   20   252,136,383   217,255,548\nCost of sales..."
+          },
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 10,
+            "snippet": "Units: In thousands of tenge\ncosts   23   (13,709,414)   (13,294,934)\nForeign exchange gain, net   24   951.337   114.963\nShare of profit of an associate   7   195.304   469.123\nOther income   3,051,135   2,488,310\nOther expenses   (747.948)   (500.704)\nAccrual of provision for expected credit lo..."
+          }
+        ],
+        "numbers": [
+          17.21,
+          252136383.0,
+          43396389.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 4.1
+    },
+    {
+      "id": "q018",
+      "question": "What was KEGOC's return on equity (ROE) in 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports: the model answered without searching the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.21
+    },
+    {
+      "id": "q019",
+      "question": "What was KEGOC's debt-to-equity ratio at the end of 2024?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports: the model answered without searching the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.44
+    },
+    {
+      "id": "q020",
+      "question": "By how many percent did KEGOC's revenue change from 2022 to 2024?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "KEGOC's revenue increased by 47.25% from 2022 to 2024.\n\n- 2024: Revenue from contracts with customers 319,905,932 thousand tenge (2024 report, consolidated statement of comprehensive income) (KEGOC 2024, p. 10)\n- 2022: Revenue from contracts with customers 217,255,548 thousand tenge (2022 report, consolidated statement of comprehensive loss) (KEGOC 2022, p. 10)\n\nBoth figures are in thousands of tenge; the change is 47.25%.",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2024,
+            "source_file": "kegoc_2024.pdf",
+            "page": 10,
+            "snippet": "Kazakhstan Electricity Grid Operating Company JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2024\nNotes   2024   2023\nRevenue from contracts with customers   20   319,905,932   252,136,383\nCost of sales   24   (228,253,901)   ..."
+          },
+          {
+            "company": "KEGOC",
+            "year": 2022,
+            "source_file": "kegoc_2022.pdf",
+            "page": 10,
+            "snippet": "Kazakhstan Electricity Grid Operating Company JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE LOSS\nFor the year ended 31 December 2022\nIn thousands of Tenge   Notes   2022   2021\nContinuing operations\nRevenue from contracts with customers   20   217,255,548   186,4..."
+          }
+        ],
+        "numbers": [
+          47.25,
+          319905932.0,
+          217255548.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.61
+    },
+    {
+      "id": "q021",
+      "question": "Which audit firm audited KEGOC's financial statements for 2023?",
+      "company": "KEGOC",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "KEGOC's 2023 consolidated financial statements were audited by **RSM Qazaqstan LLP** (Almaty, Republic of Kazakhstan) (KEGOC 2023, p. 7).\n\n- The engagement partner responsible for the audit was Aisulu Narbayeva, Auditor / General Director of RSM Qazaqstan LLP (KEGOC 2023, p. 7).\n- The firm holds auditor qualification certificate # 0000137 and State audit license #19024411 issued by the Ministry of Finance of the Republic of Kazakhstan on 24 December 2019 (KEGOC 2023, p. 7).\n- The auditor's report is dated 27 February 2024 (KEGOC 2023, p. 7).",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2023,
+            "source_file": "kegoc_2023.pdf",
+            "page": 7,
+            "snippet": "for the audit resulting in this independent auditor's report is Aisulu\nNarbayeva.\nMayanxepuiniri\nwexreyni\nRSM ae iP   cepirectiri\n’\nAisulu Narbayeva\nAuditor / General Director\nRSM Qazaqstan LLP\nAuditor qualification certificate # 0000137   State audit license for audit activities\ndated 21 October..."
+          }
+        ],
+        "numbers": [
+          137.0,
+          19024411.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.51
+    },
+    {
+      "id": "q022",
+      "question": "What is KEGOC's principal activity according to its 2024 financial statements?",
+      "company": "KEGOC",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "KEGOC's principal activity is electricity transmission: the Group earns income from the provision of electricity transmission services from producers to wholesale and large consumers (KEGOC 2024, p. 29). Its revenue lines confirm this, comprising service of using the National Energy System (NES) 148,951,320 thousand tenge, electricity transmission services 65,648,836 thousand tenge, technical dispatch 37,945,156 thousand tenge and balancing of electricity production and consumption 12,838,323 thousand tenge for 2024, out of total revenue from contracts with customers of 319,905,932 thousand tenge (KEGOC 2024, p. 49).",
+        "citations": [
+          {
+            "company": "KEGOC",
+            "year": 2024,
+            "source_file": "kegoc_2024.pdf",
+            "page": 29,
+            "snippet": "whether it acts as a\nprincipal or an agent. The Group has concluded that it acts as the principal for all such agreements.\nThe Group recognizes revenue to reflect the provision of promised services to consumers in the amount of consideration\nthat the Group expects to be entitled to receive in exc..."
+          },
+          {
+            "company": "KEGOC",
+            "year": 2024,
+            "source_file": "kegoc_2024.pdf",
+            "page": 49,
+            "snippet": "Kazakhstan Electricity Grid Operating Company JSC   Consolidated financial statements\nNOTES TO THE CONSOLIDATED FINANCIAL STATEMENTS (continued)\n20.   REVENUE FROM CONTRACTS WITH CUSTOMERS\nIn thousands of tenge   2024   2023\nService of using the NES   148,951,320   65,012,533\nElectricity transmis..."
+          }
+        ],
+        "numbers": [
+          148951320.0,
+          65648836.0,
+          37945156.0,
+          12838323.0,
+          2024.0,
+          319905932.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 7.35
+    },
+    {
+      "id": "q023",
+      "question": "What was KEGOC's revenue in 2025?",
+      "company": "KEGOC",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports. Only KEGOC's 2024 report is available (revenue 319,905,932 thousand KZT for 2024 ); no 2025 report is present.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 4.41
+    },
+    {
+      "id": "q024",
+      "question": "How many employees did KEGOC have at the end of 2024?",
+      "company": "KEGOC",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports. The KEGOC 2024 chunks returned contain no employee headcount figure (only \"Due to employees\" of 5,692,934 thousand tenge ).",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 3.91
+    },
+    {
+      "id": "q025",
+      "question": "What was Kcell's revenue in 2024?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Kcell's revenue in 2024 was **235,467 million KZT** (revenue from contracts with customers), per the consolidated statement of comprehensive income for the year ended 31 December 2024 (Kcell 2024, p. 9).\n\nNote: the statement also shows income from government grants of 5,853 million KZT (Kcell 2024, p. 9) as a separate line, not part of revenue.",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2024,
+            "source_file": "kcell_2024.pdf",
+            "page": 9,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2024\nIn millions of tenge   Notes   2024   2023\nRevenue from contracts with customers   22   235,467   223,747\nIncome from government grants   21   5,853   3,746\nCost of sal..."
+          }
+        ],
+        "numbers": [
+          235467.0,
+          5853.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.02
+    },
+    {
+      "id": "q026",
+      "question": "What was Kcell's net income in 2022?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "**Kcell's net income (profit for the year) in 2022 was 40,350 million KZT.**\n\nBased on:\n- Profit for the year 2022: 40,350 (in millions of tenge) (Kcell 2022, p. 10)\n- Confirmed in the statement of changes in equity: Net profit for the year 40,350 (Kcell 2022, p. 11)",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 10,
+            "snippet": "Units: In millions of tenge\nforeign exchange (loss) / gain   (33)   403\nOther non-operating income   =   79\nProfit before tax   55,221   43,202\nIncome tax expenses   29   (14,871)   (10,696)\nProfit for the year   40,350   32,506\nOther comprehensive income   kd   i\nTotal comprehensive income for t..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 11,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF CHANGES IN EQUITY\nFor the year ended 31 December 2022\nAdditional paid-   Retained\nIn millions of tenge   Share capital   in capital   earnings   Total equity\nBalance at 1 January 2021   33,800   &   48,283   82,083\nNet profit..."
+          }
+        ],
+        "numbers": [
+          40350.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.96
+    },
+    {
+      "id": "q027",
+      "question": "What were Kcell's total assets at the end of 2023?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Kcell's total assets at the end of 2023 were 391,260 million KZT (Kcell 2023, p. 8).\n\nThat figure comes from the consolidated statement of financial position as at 31 December 2023 in the 2023 annual report (in millions of tenge), where total assets of 391,260 million KZT for 2023 compare with 272,416 million KZT for 2022 (Kcell 2023, p. 8)(Kcell 2023, p. 8).",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2023,
+            "source_file": "kcell_2023.pdf",
+            "page": 8,
+            "snippet": "amortized cost   13   Ca   14,833\nCash and cash equivalents   14   11,031   46,248\nTotal current assets   63,301   103,311\nTotal assets   391,260   272,416\nEquity and liabilities\nEquity\nShare capital   6   33,800   33,800\nAdditional paid in capital   15   1,260   1,260\nRetained earnings   136,458..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2023,
+            "source_file": "kcell_2023.pdf",
+            "page": 8,
+            "snippet": "Kcell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF FINANCIAL POSITION\nAs at 31 December 2023\n31 December   31 December\nJn millions of tenge   Notes   2023   2022\nAssets\nNon-current assets\nProperty and equipment   7   156,113   97,724\nIntangible assets   8   123,824   43,482\nI..."
+          }
+        ],
+        "numbers": [
+          391260.0,
+          272416.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.53
+    },
+    {
+      "id": "q028",
+      "question": "How much cash and cash equivalents did Kcell have at the end of 2022?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "**46,248 million KZT** at the end of 2022 (Kcell 2022 annual report, statement of financial position and note 14).\n\n- Cash and cash equivalents at the end of the year: 46,248 million KZT (Kcell 2022, p. 13)\n- Statement of financial position line \"Cash and cash equivalents 14\": 46,248 million KZT (2021 comparative: 51,402) (Kcell 2022, p. 9)\n- Note 14 breakdown, 31 December 2022: bank deposits with original maturity of less than 90 days 36,134; cash on current bank accounts 10,111; cash on hand 3 — total 46,248 million KZT (Kcell 2022, p. 40)",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 13,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF CASH FLOWS (continued)\nFor the year ended 31 December 2022\nIn millions of tenge   Notes   2022   2021\nCash flows from financing activities\nProceeds from loans   31   S   62,500\nRepayment of bonds issued   31   =   (21,754)\nRe..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 9,
+            "snippet": "Units: In millions of tenge\ncost   13   14,833   2S\nCash and cash equivalents   14   46,248   51,402\nTotal current assets   103,311   86,414\nTotal assets   272,416   239,716\nEquity and liabilities\nShare capital   6   33,800   33,800\nAdditional paid in capital   15   1,260   1,260\nRetained earning..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 40,
+            "snippet": "interest\nand the financial assets are held within a business model for collecting contractual cash flows.\nAs at 31 December 2022 and 2021 financial assets at amortized cost comprised of the following:\nYield to   31 December   31 December\nIn millions of tenge   Maturity date   maturity   Nominal v..."
+          }
+        ],
+        "numbers": [
+          46248.0,
+          14.0,
+          51402.0,
+          90.0,
+          36134.0,
+          10111.0,
+          3.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.18
+    },
+    {
+      "id": "q029",
+      "question": "What was Kcell's net profit margin in 2024?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Kcell's net profit margin in 2024 was 4.31%.\n\nBased on the 2024 consolidated statement of comprehensive income (in millions of tenge):\n- Revenue from contracts with customers: 235,467 (Kcell 2024, p. 9)\n- Profit for the year: 10,159 (Kcell 2024, p. 9)",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2024,
+            "source_file": "kcell_2024.pdf",
+            "page": 9,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2024\nIn millions of tenge   Notes   2024   2023\nRevenue from contracts with customers   22   235,467   223,747\nIncome from government grants   21   5,853   3,746\nCost of sal..."
+          }
+        ],
+        "numbers": [
+          4.31,
+          235467.0,
+          10159.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.81
+    },
+    {
+      "id": "q030",
+      "question": "What was Kcell's return on equity (ROE) in 2022?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "**ROE for 2022: 29.11%** (profit for the year 40,350 million KZT ÷ total equity at 31 December 2022 of 138,621 million KZT, both from the 2022 consolidated statements) (Kcell 2022, p. 10) (Kcell 2022, p. 9).\n\nOn average equity (98,271 + 138,621 = 236,892 million KZT (Kcell 2022, p. 9) (Kcell 2022, p. 11)) the ratio is 0.17, i.e. 17%.",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 10,
+            "snippet": "Units: In millions of tenge\nforeign exchange (loss) / gain   (33)   403\nOther non-operating income   =   79\nProfit before tax   55,221   43,202\nIncome tax expenses   29   (14,871)   (10,696)\nProfit for the year   40,350   32,506\nOther comprehensive income   kd   i\nTotal comprehensive income for t..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 9,
+            "snippet": "Units: In millions of tenge\ncost   13   14,833   2S\nCash and cash equivalents   14   46,248   51,402\nTotal current assets   103,311   86,414\nTotal assets   272,416   239,716\nEquity and liabilities\nShare capital   6   33,800   33,800\nAdditional paid in capital   15   1,260   1,260\nRetained earning..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 11,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF CHANGES IN EQUITY\nFor the year ended 31 December 2022\nAdditional paid-   Retained\nIn millions of tenge   Share capital   in capital   earnings   Total equity\nBalance at 1 January 2021   33,800   &   48,283   82,083\nNet profit..."
+          }
+        ],
+        "numbers": [
+          29.11,
+          236892,
+          0.17,
+          40350.0,
+          138621.0,
+          98271.0,
+          17.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 10.44
+    },
+    {
+      "id": "q031",
+      "question": "What was Kcell's debt-to-equity ratio at the end of 2023?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Kcell's debt-to-equity ratio at 31 December 2023 was 1.28 (total liabilities / total equity), per the 2023 report.\n\n- Total liabilities: 219,742 million KZT (Kcell 2023, p. 8)\n- Total equity: 171,518 million KZT (Kcell 2023, p. 8)",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2023,
+            "source_file": "kcell_2023.pdf",
+            "page": 8,
+            "snippet": "3,089\nShort-term trade payables   17   40,996   34,749\nFinancial guarantee obligation   18   44   155,\nContracts liabilities   19   9,861   5,645\nProvisions   21   2,062   3,685\nDue to employees   5,952   5,708\nTaxes payable other than income tax   3,251   1,611\nIncome tax payable   =   2,086\nTot..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2023,
+            "source_file": "kcell_2023.pdf",
+            "page": 8,
+            "snippet": "amortized cost   13   Ca   14,833\nCash and cash equivalents   14   11,031   46,248\nTotal current assets   63,301   103,311\nTotal assets   391,260   272,416\nEquity and liabilities\nEquity\nShare capital   6   33,800   33,800\nAdditional paid in capital   15   1,260   1,260\nRetained earnings   136,458..."
+          }
+        ],
+        "numbers": [
+          1.28,
+          219742.0,
+          171518.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.22
+    },
+    {
+      "id": "q032",
+      "question": "By how many percent did Kcell's revenue change from 2023 to 2024?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Kcell's revenue from contracts with customers grew 5.24% from 2023 to 2024.\n\n- 2023: 223,747 million KZT (Kcell 2023, p. 9)\n- 2024: 235,467 million KZT (Kcell 2024, p. 9)",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2023,
+            "source_file": "kcell_2023.pdf",
+            "page": 9,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2023\n2022\nIn millions of tenge   Notes   2023   (restated)*\nRevenue from contracts with customers   23   223,747   219,002\nIncome from government grants   22   3,746   2,230..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2024,
+            "source_file": "kcell_2024.pdf",
+            "page": 9,
+            "snippet": "Keell JSC   Consolidated financial statements\nCONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME\nFor the year ended 31 December 2024\nIn millions of tenge   Notes   2024   2023\nRevenue from contracts with customers   22   235,467   223,747\nIncome from government grants   21   5,853   3,746\nCost of sal..."
+          }
+        ],
+        "numbers": [
+          5.24,
+          223747.0,
+          235467.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": true,
+        "citation": true,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.63
+    },
+    {
+      "id": "q033",
+      "question": "Which audit firm audited Kcell's financial statements for 2022?",
+      "company": "Kcell",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Kcell's 2022 consolidated financial statements were audited by **Ernst & Young LLP** (Kcell 2022, p. 8), a member firm of Ernst & Young Global Limited (Kcell 2022, p. 3). The audit partner in charge was Paul Cohn, and the auditor/general director signing was Rustamzhan Sattarov (Kcell 2022, p. 8); the report is dated 14 March 2023 (Kcell 2022, p. 8).",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 8,
+            "snippet": "From the matters communicated with the Audit committee of the Board of directors, we\ndetermine those matters that were of most significance in the audit of the consolidated financial\nstatements of the current period and are therefore the key audit matters. We describe these\nmatters in our auditor..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 3,
+            "snippet": "of our audit of the consolidated financial statements as a whole, and in\nforming our opinion thereon, and we do not provide a separate opinion on these matters. For\neach matter below, our description of how our audit addressed the matter is provided in that\ncontext.\nA member firm of Ernst & Young..."
+          },
+          {
+            "company": "Kcell",
+            "year": 2022,
+            "source_file": "kcell_2022.pdf",
+            "page": 8,
+            "snippet": "State audit license for audit activities on the\nNo. МФ – 0000060 dated 6 January 2012   territory of the Republic of Kazakhstan:\nseries МФЮ–2, No. 0000003 issued by the\nMinistry of finance of the Republic of\nKazakhstan dated 15 July 2005\n050060, Republic of Kazakhstan, Almaty\nAl-Farabi ave., 77/7..."
+          }
+        ],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": true,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.15
+    },
+    {
+      "id": "q034",
+      "question": "In which currency does Kcell present its 2024 financial statements?",
+      "company": "Kcell",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Kcell presents its 2024 consolidated financial statements in **tenge (KZT)**, which is also the functional currency of the Company and its subsidiary (Kcell 2024, p. 16). Amounts in the statements are stated in millions of tenge.",
+        "citations": [
+          {
+            "company": "Kcell",
+            "year": 2024,
+            "source_file": "kcell_2024.pdf",
+            "page": 16,
+            "snippet": "required to be restated and can only be restated without using hindsight. An entity is required to disclose information\nabout financial assets that change their measurement category due to the amendments.\nThe amendments are not expected to have a material impact on the Group’s financial statement..."
+          }
+        ],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": true,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.32
+    },
+    {
+      "id": "q035",
+      "question": "How many mobile subscribers did Kcell have at the end of 2024?",
+      "company": "Kcell",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports: the model answered without searching the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 2.29
+    },
+    {
+      "id": "q036",
+      "question": "What was Kaspi.kz's net income in 2023?",
+      "company": "Kaspi.kz",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 1.68
+    }
+  ]
+}
