@@ -190,6 +190,28 @@ python -m eval.run_eval --id q001 q005
 
 A result is final only when it ends with `Complete: all N questions answered.`
 
+## Future work
+
+What we planned or found but did not do by the code freeze (13 Dec 2026):
+
+- **More companies.** PLAN.md promised five; we kept three (Halyk Bank, KEGOC, Kcell) to finish
+  the evaluation instead (see DECISIONS.md, "Scope: three companies"). The pipeline is not tied
+  to them: a new report is a line in `data/reports.json` plus `ocr_reports` and `build_index`.
+  The real cost is the eval side: about 12 hand-checked questions per company.
+- **Fix the agent errors described in `eval/results.md`** and run the evaluation again. The
+  reported numbers come from a single run of one free model.
+- **Several runs and a stable model.** The runs use a free preview model
+  (`baidu/ernie-5.5-flash-preview:free`); answers vary between runs, and a preview model can be
+  removed. Repeating the runs, or a paid stable model, would give more reliable numbers.
+- **Citation check without hand-listed pages.** A citation counts when it points to the gold
+  page or a page in `also_on`, which lists extra pages for 16 of the 36 hand-read figures. Checking that the cited
+  page text contains the gold value would cover all of them (OCR misreads are the risk).
+- **Questions that compare companies.** The set compares years of one company; a question like
+  "whose net margin was higher in 2023?" is not in it yet.
+- **Stretch goals from PLAN.md:** a side-by-side chart of two companies, and reports in Kazakh.
+- **ROA as a named tool.** It can be computed now with the generic `ratio` calculator
+  (net income / total assets), but has no own function and no eval question.
+
 ## Data
 
 Public annual reports downloaded manually from [kase.kz](https://kase.kz) and the companies' investor relations pages. The PDFs are not committed to this repository; see `data/README.md` for the list of files and the OCR step.
