@@ -47,9 +47,9 @@ HOW TO FILL THIS IN (delete this comment before the tag):
 
 **What I delegated.** I gave Claude Code the planning and architecture work for my part: the preparation plan, the task plan, and then the implementation of the features.
 
-**Where the agent failed, and how I noticed.** It made mistakes where its output had to be checked against real data. In q002 the first gold value for total assets was the figure for the "Kazakhstan" segment, not the consolidated total; it had to be checked against the report. Errors caused by the rate limit (HTTP 429) were also scored as wrong answers; after that we made the script stop on 429 and added `--resume`. One thing worked well: when asked to fill the gold values, the agent refused to invent figures and built `eval.fill`, where I type them in.
+**Where the agent failed, and how I noticed.** It made mistakes where its output had to be checked against real data. For example, in the evaluation script errors caused by the rate limit (HTTP 429) were scored as wrong answers; after that we made the script stop on 429 and added `--resume`. One thing worked well: when asked to fill the gold values, the agent refused to invent figures and built `eval.fill`, where I type them in.
 
-**What I would do differently.** I would check the figures against the PDF earlier.
+**What I would do differently.** I would check the figures against the PDF earlier. In q002 the first value I entered for total assets was the figure for the "Kazakhstan" segment, not the consolidated total.
 
 ## Common: what we think of the tools
 
