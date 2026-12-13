@@ -45,19 +45,11 @@ HOW TO FILL THIS IN (delete this comment before the tag):
 
 ## Zangar: Streamlit UI, evaluation, README
 
-**What I delegated.** TODO (Zangar)
+**What I delegated.** I gave Claude Code the planning and architecture work for my part: the preparation plan, the task plan, and then the implementation of the features.
 
-**Where the agent failed, and how I noticed.** TODO (Zangar)
+**Where the agent failed, and how I noticed.** It made mistakes where its output had to be checked against real data. For example, in the evaluation script errors caused by the rate limit (HTTP 429) were scored as wrong answers; after that we made the script stop on 429 and added `--resume`. One thing worked well: when asked to fill the gold values, the agent refused to invent figures and built `eval.fill`, where I type them in.
 
-**What I would do differently.** TODO (Zangar)
-
-> Material (delete after writing):
-> - The agent was asked to fill the gold values and refused (never invent figures) →
->   `eval.fill` helper that asks and never suggests a figure.
-> - Wrong tests: "year must match" and the breakdown test (log 07).
-> - q002 first gold value was the "Kazakhstan" segment, not consolidated total assets.
-> - Errors were scored as wrong answers under the rate limit → stop on 429, `--resume`.
-> - Restated figures (IFRS 17): q005 is the one stable agent "error" in the final run.
+**What I would do differently.** I would check the figures against the PDF earlier. In q002 the first value I entered for total assets was the figure for the "Kazakhstan" segment, not the consolidated total.
 
 ## Common: what we think of the tools
 
@@ -68,3 +60,5 @@ TODO (all, 1 short paragraph each or one joint paragraph). Questions to answer:
   never invent figures or pages, tests without network)?
 - What would we change in how we used it: smaller tasks, tests first, checking every claim
   against the PDF, testing a model before choosing it?
+
+**Zangar.** The agent saved me time by telling me how many answers were still left to fill in.
