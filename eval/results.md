@@ -26,9 +26,10 @@ By company (agent, numeric / citation): Halyk Bank 7/8 / 9/10, KEGOC 5/8 / 5/10,
 All KEGOC numeric errors are one failure type (below).
 
 **What RAG + tools add.** Without the reports the model does not know the exact figures: it
-refused 21 of 24 numeric questions and missed the other 3 by 15–20%. With retrieval and
-calculators it got 20 of 24 within 1%, with a citation of the right page for most of them, and
-it never gave a figure for data that is not in the reports.
+refused 21 of 24 numeric questions and got the other 3 wrong: two were off by about 21%, the third
+was a range (19–20% against 19.71%), which is not accepted. With retrieval and calculators it got
+20 of 24 within 1%, with a citation of the right page for most of them, and it never gave a figure
+for data that is not in the reports.
 
 ## Errors of the agent, by type
 

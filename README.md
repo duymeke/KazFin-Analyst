@@ -204,7 +204,7 @@ One run per mode on `baidu/ernie-5.5-flash-preview`, all 36 questions:
 Without the reports the model refused 21 of 24 numeric questions and missed the rest; it also
 invented figures for two questions whose data is not in the reports. The agent's errors, read by
 hand: three KEGOC questions where the model answered without searching and the answer check
-rejected it (they pass in reruns), one ambiguous question (restated 2022 figure), and three
+rejected it (they mostly pass in reruns), one ambiguous question (restated 2022 figure), and three
 citations of a page that holds the answer but is not the gold page. Details and limits:
 [`eval/results.md`](eval/results.md). The **Evaluation** tab of the web interface shows the same
 runs.
