@@ -6,34 +6,29 @@ Tool: Claude Code in VS Code (mostly Claude Opus 5.5, one session on Sonnet 5.5)
 used it from their own account; key sessions are in `agent-logs/`, decisions and agent mistakes
 in `DECISIONS.md`.
 
-<!--
-HOW TO FILL THIS IN (delete this comment before the tag):
-- Course requirement: 1 to 2 pages in total. What you delegated, where the agent failed, what you
-  would do differently, what you think of the tools. So about 1/3 page per person + a short
-  common part.
-- Write your own part yourself, in your own words. The "Material" lists are reminders taken from
-  DECISIONS.md and the logs: pick 1-2 examples, write how you noticed, then DELETE the list.
-- Before tagging v1.0: `grep -n "TODO" REFLECTION.md` must print nothing.
--->
-
 ## Dinmukhamed: PDF ingestion and retrieval
 
-**What I delegated.** TODO (Dinmukhamed)
+**What I delegated.** Almost all of the ingestion code: the PDF parser, chunking, the index, the
+OCR step, the hybrid search (vector + BM25 + table rows) and their tests. In the last two weeks
+also fixes in the evaluation (`also_on`, scale words in baseline answers) and the final runs.
+What I kept for myself: choosing and downloading the reports, checking OCR figures against the
+page images, and the retrieval test set, which I fixed in git before the search code was written,
+so the agent could not tune the search on it.
 
-**Where the agent failed, and how I noticed.** TODO (Dinmukhamed)
+**Where the agent failed, and how I noticed.** The parser it wrote grouped words of rotated
+landscape scans into fake rows, so the Kcell 2024 statements were a list of single words in the
+index. We noticed only when Berikzhan's agent invented Kcell's revenue and we looked at the
+indexed text. In the evaluation work it made claims without checking them: it wrote in
+DECISIONS that p. 14 of the Halyk 2023 report does not hold the gold figure (it read only the
+first match on the page; the total column has it), filled pages by hand although
+`retrieval_cases.json` already listed them, and wrote that the baseline "often" uses words like
+"trillion" without having seen a single baseline answer. I caught these by asking it to assess
+the whole project, and Zangar caught two more wrong numbers in `results.md` in his review.
 
-**What I would do differently.** TODO (Dinmukhamed)
-
-> Material (delete after writing):
-> - Wrong file `kegoc_2022.pdf` (was the 2024 report): noticed by identical page count and text.
-> - Statement pages were image-only in every file → OCR step; OCR misread 4 figures on the
->   KEGOC 2024 balance sheet → file of hand-checked fixes.
-> - Rotated and skewed pages garbled in the index (bug in our parser).
-> - Retrieval test set fixed in git *before* the hybrid search code (dev / heldout split).
-> - Eval session (log 08): the agent claimed p. 14 did not hold 693,436 (it did), filled
->   `also_on` by hand while `retrieval_cases.json` already had the pages, wrote "no conflicts
->   expected" without checking, and a claim about the baseline without evidence.
-> - Last day: the free model was removed; switched to its paid version, full runs for $0.08.
+**What I would do differently.** Check every statement the agent writes about the data against
+the PDF before it goes into DECISIONS or a PR, not after. Ask it first what already exists in the
+repository before it builds something new. And plan the evaluation runs earlier: we got the
+final numbers on the last evening, after the free model had been removed that day.
 
 ## Berikzhan: agent loop, calculator tools, prompts
 
@@ -53,12 +48,14 @@ HOW TO FILL THIS IN (delete this comment before the tag):
 
 ## Common: what we think of the tools
 
-TODO (all, 1 short paragraph each or one joint paragraph). Questions to answer:
-- Where did the agent save the most time, and where did checking its work take longer than
-  doing it ourselves?
-- Which rules in `AGENTS.md` actually helped (plan before code, no arithmetic in the LLM,
-  never invent figures or pages, tests without network)?
-- What would we change in how we used it: smaller tasks, tests first, checking every claim
-  against the PDF, testing a model before choosing it?
-
-**Zangar.** The agent saved me time by telling me how many answers were still left to fill in.
+Claude Code saved us the most time on code that is easy to check: parsers, the agent loop,
+command-line scripts, tests and the UI. It cost us time where its output had to be checked
+against real data: OCR figures, page numbers, gold values, and its own statements about them.
+The rules in `AGENTS.md` that helped most were the ones we turned into code: the LLM never does
+arithmetic (calculator tools), citations only from retrieved chunks, answer checks in the agent,
+tests without network. Rules that stayed only in the prompt were broken by the model (it
+subtracted by itself and answered without searching). The agent itself refused to invent gold
+values, which is what we wanted. What we would change together: test a model on a few real
+questions before choosing it, write the test set before the code that it measures, keep pull
+requests small and check that a PR is still open before pushing to its branch (two of our
+updates landed after a merge), and check every claim the agent makes about the reports.
