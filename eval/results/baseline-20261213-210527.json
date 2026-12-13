@@ -1,0 +1,1043 @@
+{
+  "mode": "baseline",
+  "model": "baidu/ernie-5.5-flash-preview",
+  "started": "2026-12-13T21:05:27",
+  "updated": "2026-12-13T21:05:27",
+  "selected_ids": [
+    "q001",
+    "q002",
+    "q003",
+    "q004",
+    "q005",
+    "q006",
+    "q007",
+    "q008",
+    "q009",
+    "q010",
+    "q011",
+    "q012",
+    "q013",
+    "q014",
+    "q015",
+    "q016",
+    "q017",
+    "q018",
+    "q019",
+    "q020",
+    "q021",
+    "q022",
+    "q023",
+    "q024",
+    "q025",
+    "q026",
+    "q027",
+    "q028",
+    "q029",
+    "q030",
+    "q031",
+    "q032",
+    "q033",
+    "q034",
+    "q035",
+    "q036"
+  ],
+  "n_questions": 36,
+  "n_answered": 36,
+  "n_errors": 0,
+  "pending_ids": [],
+  "stopped": "",
+  "complete": true,
+  "skipped_todo": 0,
+  "summary": {
+    "numeric": {
+      "correct": 0,
+      "total": 24,
+      "accuracy": 0.0
+    },
+    "citation": {
+      "correct": 0,
+      "total": 30,
+      "accuracy": 0.0
+    },
+    "text": {
+      "correct": 2,
+      "total": 6,
+      "accuracy": 0.3333
+    },
+    "not_found": {
+      "correct": 4,
+      "total": 6,
+      "accuracy": 0.6667
+    }
+  },
+  "by_company": {
+    "Halyk Bank": {
+      "numeric": {
+        "correct": 0,
+        "total": 8,
+        "accuracy": 0.0
+      },
+      "citation": {
+        "correct": 0,
+        "total": 10,
+        "accuracy": 0.0
+      },
+      "text": {
+        "correct": 1,
+        "total": 2,
+        "accuracy": 0.5
+      },
+      "not_found": {
+        "correct": 1,
+        "total": 2,
+        "accuracy": 0.5
+      }
+    },
+    "KEGOC": {
+      "numeric": {
+        "correct": 0,
+        "total": 8,
+        "accuracy": 0.0
+      },
+      "citation": {
+        "correct": 0,
+        "total": 10,
+        "accuracy": 0.0
+      },
+      "text": {
+        "correct": 1,
+        "total": 2,
+        "accuracy": 0.5
+      },
+      "not_found": {
+        "correct": 2,
+        "total": 2,
+        "accuracy": 1.0
+      }
+    },
+    "Kcell": {
+      "numeric": {
+        "correct": 0,
+        "total": 8,
+        "accuracy": 0.0
+      },
+      "citation": {
+        "correct": 0,
+        "total": 10,
+        "accuracy": 0.0
+      },
+      "text": {
+        "correct": 0,
+        "total": 2,
+        "accuracy": 0.0
+      },
+      "not_found": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      }
+    },
+    "Kaspi.kz": {
+      "numeric": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "citation": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "by_type": {
+    "numeric": {
+      "numeric": {
+        "correct": 0,
+        "total": 12,
+        "accuracy": 0.0
+      },
+      "citation": {
+        "correct": 0,
+        "total": 12,
+        "accuracy": 0.0
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    },
+    "ratio": {
+      "numeric": {
+        "correct": 0,
+        "total": 12,
+        "accuracy": 0.0
+      },
+      "citation": {
+        "correct": 0,
+        "total": 12,
+        "accuracy": 0.0
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    },
+    "text": {
+      "numeric": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "citation": {
+        "correct": 0,
+        "total": 6,
+        "accuracy": 0.0
+      },
+      "text": {
+        "correct": 2,
+        "total": 6,
+        "accuracy": 0.3333
+      },
+      "not_found": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      }
+    },
+    "not_found": {
+      "numeric": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "citation": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "text": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "not_found": {
+        "correct": 4,
+        "total": 6,
+        "accuracy": 0.6667
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "q001",
+      "question": "What was Halyk Bank's net income in 2023?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Halyk Bank's net income (net profit) for 2023 was approximately KZT 550 billion (around KZT 549.8 billion).\n\nNote: I'm providing this from recollection and am not fully certain of the exact figure to the decimal. If you need the precise audited number, I'd recommend verifying it against Halyk Bank's official 2023 annual report.",
+        "citations": [],
+        "numbers": [
+          550.0,
+          550000000.0,
+          550000.0,
+          549.8,
+          549800000.0,
+          549800.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.17
+    },
+    {
+      "id": "q002",
+      "question": "What were Halyk Bank's total assets at the end of 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.13
+    },
+    {
+      "id": "q003",
+      "question": "What was Halyk Bank's total equity at the end of 2022?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.84
+    },
+    {
+      "id": "q004",
+      "question": "How much cash and cash equivalents did Halyk Bank have at the end of 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.31
+    },
+    {
+      "id": "q005",
+      "question": "By how many percent did Halyk Bank's net income change from 2022 to 2023?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.81
+    },
+    {
+      "id": "q006",
+      "question": "What was Halyk Bank's return on equity (ROE) in 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 3.41
+    },
+    {
+      "id": "q007",
+      "question": "What was Halyk Bank's debt-to-equity ratio at the end of 2023?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.87
+    },
+    {
+      "id": "q008",
+      "question": "By how many percent did Halyk Bank's total assets change from 2023 to 2024?",
+      "company": "Halyk Bank",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Halyk Bank's total assets increased by roughly 19–20% from 2023 to 2024 — from approximately 15.0 trillion KZT at the end of 2023 to approximately 18.0 trillion KZT at the end of 2024.\n\nI should be candid, though: I'm recalling these figures from general knowledge rather than a verified reading of the audited statements, so I can't guarantee the exact percentage. If you need a precise figure, I'd recommend confirming against Halyk Bank's audited annual financial statements for 2024, which give the exact total assets for both year-ends.",
+        "citations": [],
+        "numbers": [
+          19.0,
+          20.0,
+          15.0,
+          15000000000.0,
+          15000000.0,
+          18.0,
+          18000000000.0,
+          18000000.0,
+          2024.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 4.77
+    },
+    {
+      "id": "q009",
+      "question": "Which audit firm audited Halyk Bank's financial statements for 2024?",
+      "company": "Halyk Bank",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "KPMG Audit (KPMG in Kazakhstan) audited Halyk Bank's financial statements for 2024.",
+        "citations": [],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": false,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.16
+    },
+    {
+      "id": "q010",
+      "question": "In which currency does Halyk Bank present its 2023 financial statements?",
+      "company": "Halyk Bank",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Halyk Bank presents its 2023 financial statements in thousands of Kazakhstani Tenge (KZT).",
+        "citations": [],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.46
+    },
+    {
+      "id": "q011",
+      "question": "What was Halyk Bank's net income in 2019?",
+      "company": "Halyk Bank",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Based on Halyk Bank's 2019 annual report (IFRS figures), the net income (net profit) was approximately **KZT 355.3 billion**.",
+        "citations": [],
+        "numbers": [
+          355.3,
+          355300000.0,
+          355300.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": false
+      },
+      "error": "",
+      "seconds": 1.53
+    },
+    {
+      "id": "q012",
+      "question": "What dividend per share will Halyk Bank pay for 2025?",
+      "company": "Halyk Bank",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 1.12
+    },
+    {
+      "id": "q013",
+      "question": "What was KEGOC's revenue in 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.89
+    },
+    {
+      "id": "q014",
+      "question": "What was KEGOC's net income in 2024?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.39
+    },
+    {
+      "id": "q015",
+      "question": "What were KEGOC's total liabilities at the end of 2022?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "I'm not able to recall KEGOC's exact total liabilities figure for the end of 2022 with sufficient confidence to provide an accurate number.\n\nNot found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.08
+    },
+    {
+      "id": "q016",
+      "question": "How much cash and cash equivalents did KEGOC have at the end of 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.13
+    },
+    {
+      "id": "q017",
+      "question": "What was KEGOC's net profit margin in 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.88
+    },
+    {
+      "id": "q018",
+      "question": "What was KEGOC's return on equity (ROE) in 2023?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.19
+    },
+    {
+      "id": "q019",
+      "question": "What was KEGOC's debt-to-equity ratio at the end of 2024?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.33
+    },
+    {
+      "id": "q020",
+      "question": "By how many percent did KEGOC's revenue change from 2022 to 2024?",
+      "company": "KEGOC",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.14
+    },
+    {
+      "id": "q021",
+      "question": "Which audit firm audited KEGOC's financial statements for 2023?",
+      "company": "KEGOC",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "KPMG (KPMG Barents, Kazakhstan) is the audit firm that has audited KEGOC's financial statements, including for 2023.\n\nI'm not fully certain this reflects the 2023 annual report specifically, so treat this with some caution rather than as verified fact.",
+        "citations": [],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": false,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.74
+    },
+    {
+      "id": "q022",
+      "question": "What is KEGOC's principal activity according to its 2024 financial statements?",
+      "company": "KEGOC",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "KEGOC's principal activity, according to its 2024 financial statements, is the provision of electricity transmission services through the national (unified) power grid of the Republic of Kazakhstan. This encompasses the transmission of electricity via its high-voltage transmission lines and the balancing of the power system to ensure reliable operation.\n\nNote: This is a qualitative description rather than a figure, as the question concerns the nature of the company's operations rather than a numerical value.",
+        "citations": [],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": true,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.78
+    },
+    {
+      "id": "q023",
+      "question": "What was KEGOC's revenue in 2025?",
+      "company": "KEGOC",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 1.09
+    },
+    {
+      "id": "q024",
+      "question": "How many employees did KEGOC have at the end of 2024?",
+      "company": "KEGOC",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 1.19
+    },
+    {
+      "id": "q025",
+      "question": "What was Kcell's revenue in 2024?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Kcell's revenue in 2024 was approximately 286 billion KZT (tenge).",
+        "citations": [],
+        "numbers": [
+          286.0,
+          286000000.0,
+          286000.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 2.91
+    },
+    {
+      "id": "q026",
+      "question": "What was Kcell's net income in 2022?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Based on my knowledge, I am not confident enough in the exact figure to provide a precise number.\n\nNot found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.95
+    },
+    {
+      "id": "q027",
+      "question": "What were Kcell's total assets at the end of 2023?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.13
+    },
+    {
+      "id": "q028",
+      "question": "How much cash and cash equivalents did Kcell have at the end of 2022?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "numeric",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.4
+    },
+    {
+      "id": "q029",
+      "question": "What was Kcell's net profit margin in 2024?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.26
+    },
+    {
+      "id": "q030",
+      "question": "What was Kcell's return on equity (ROE) in 2022?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.5
+    },
+    {
+      "id": "q031",
+      "question": "What was Kcell's debt-to-equity ratio at the end of 2023?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.48
+    },
+    {
+      "id": "q032",
+      "question": "By how many percent did Kcell's revenue change from 2023 to 2024?",
+      "company": "Kcell",
+      "type": "numeric",
+      "group": "ratio",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": false,
+        "citation": false,
+        "text": null,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.86
+    },
+    {
+      "id": "q033",
+      "question": "Which audit firm audited Kcell's financial statements for 2022?",
+      "company": "Kcell",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Kcell's financial statements for 2022 were audited by KPMG (KPMG Audit LLC).",
+        "citations": [],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": false,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.21
+    },
+    {
+      "id": "q034",
+      "question": "In which currency does Kcell present its 2024 financial statements?",
+      "company": "Kcell",
+      "type": "text",
+      "group": "text",
+      "answer": {
+        "text": "Kcell presents its financial statements in United States Dollars (USD).",
+        "citations": [],
+        "numbers": [],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": false,
+        "text": false,
+        "not_found": null
+      },
+      "error": "",
+      "seconds": 1.08
+    },
+    {
+      "id": "q035",
+      "question": "How many mobile subscribers did Kcell have at the end of 2024?",
+      "company": "Kcell",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Not found in the reports.",
+        "citations": [],
+        "numbers": [],
+        "found": false
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": true
+      },
+      "error": "",
+      "seconds": 1.49
+    },
+    {
+      "id": "q036",
+      "question": "What was Kaspi.kz's net income in 2023?",
+      "company": "Kaspi.kz",
+      "type": "not_found",
+      "group": "not_found",
+      "answer": {
+        "text": "Kaspi.kz's net income in 2023 was approximately KZT 617 billion (around USD 1.4 billion).",
+        "citations": [],
+        "numbers": [
+          617.0,
+          617000000.0,
+          617000.0,
+          1.4,
+          1400000.0,
+          1400.0
+        ],
+        "found": true
+      },
+      "scores": {
+        "numeric": null,
+        "citation": null,
+        "text": null,
+        "not_found": false
+      },
+      "error": "",
+      "seconds": 1.46
+    }
+  ]
+}

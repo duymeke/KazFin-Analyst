@@ -664,3 +664,22 @@ the chunks in the report's unit (prompt rule 3), so nothing changes for it.
 **Resume.** `--resume` of a baseline run now reads the figures again from the saved answer
 text, so the 29 baseline answers already saved are scored with the new rule without new LLM
 calls.
+
+## 2026-12-13 · Final runs on the paid version of the model (Dinmukhamed)
+
+**What happened.** For the final runs we bought $10 of OpenRouter credits (the free-model limit
+goes from 50 to 1000 requests a day). The first check then failed on every question with HTTP 404:
+"This model is unavailable for free. The paid version is available now":
+`baidu/ernie-5.5-flash-preview:free` had been removed that day, the risk noted when the model was
+chosen.
+
+**Decision.** `LLM_MODEL=baidu/ernie-5.5-flash-preview`, the paid version of the same model. The
+agent's prompt was written and tested with this model, so it was the safest choice on the last
+day; free models with tool calling (e.g. `google/gemma-4-31b-it:free`) were not tested with the
+agent, and an untested model already failed once (`nemotron`, top of this file). Price:
+$0.28 / $1.13 per million input / output tokens. Both full runs, a 3-question check and two
+small reruns cost $0.08 in total.
+
+**Consequences.** The baseline was run again from the start on the same model: `--resume`
+refuses a file made with another `LLM_MODEL`, and the comparison is only fair on one model. The
+old partial runs on the free model are not used. Results and their analysis: `eval/results.md`.
